@@ -1,4 +1,4 @@
-const LOGO = './logo.jpg';
+const LOGO = './main-logo.png';
 const brandLogo = document.getElementById('brand-logo');
 if (brandLogo) {
   brandLogo.src = LOGO;
