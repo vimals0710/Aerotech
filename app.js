@@ -1,4 +1,4 @@
-const LOGO = './main-logo.png';
+const LOGO = './aspl logo.jpg';
 const brandLogo = document.getElementById('brand-logo');
 if (brandLogo) {
   brandLogo.src = LOGO;
