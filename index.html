@@ -7,31 +7,7 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <!-- Full-screen Login Gate (shown first until authenticated) -->
-  <section id="login-screen" class="login-screen" aria-label="Sign in">
-    <div class="login-card">
-      <div class="login-brand">
-        <img id="login-logo" src="./main-logo.png" alt="AerotechSystems">
-        <h1>Aerotech Systems ERP</h1>
-        <p>v2.2.0 &bull; Pvt. Ltd. &bull; Sign in to continue</p>
-      </div>
-      <form id="login-form" onsubmit="loginUser(event)">
-        <label>User ID
-          <input name="userId" required autocomplete="username" placeholder="e.g. sanjai or swati">
-        </label>
-        <label>Password
-          <input name="password" type="password" required autocomplete="current-password" placeholder="Enter password">
-        </label>
-        <p id="login-msg" class="err" role="alert"></p>
-        <button type="submit" class="go full">Sign In</button>
-        <p class="login-hint">
-          User IDs: <b>sanjai</b> &bull; <b>swati</b>
-        </p>
-      </form>
-    </div>
-  </section>
-
-  <div id="app-shell" class="app hidden">
+  <div class="app">
     <aside class="sidebar">
       <div class="brand">
         <img id="brand-logo" src="./main-logo.png" alt="AerotechSystems">
@@ -65,5 +41,6 @@
   <div id="pa" class="print-area" aria-hidden="true"></div>
 
   <script src="./app.js"></script>
+  <script src="./users.js"></script>
 </body>
 </html>
