@@ -1,98 +1,316 @@
-const LOGO='data:image/jpeg;base64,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',SEED={"sales":[{"id":"SO-26-014","date":"10-Apr-26","customer":"Concentrix Daksh Services India Pvt. Ltd.","contact":"IT Infra Procurement","item":"Tower-A Passive Cabling & Patch Panels","amount":503890,"stage":"Won"},{"id":"SO-26-015","date":"18-Apr-26","customer":"British Asian Indian Foundation","contact":"Admin Desk","item":"Annual Storage & Backup Expansion","amount":96000,"stage":"Proposal"}],"challans":[{"id":"6590","date":"14.05.2026","issuedTo":"British Asian Indian Foundation","address":"302, Third Floor, Suncity Business Tower, Sector-54, Golf Course Road, Gurugram, Haryana - 122003","carrier":"By Porter","modeOfDispatch":"By Courier / By Hand","docketNo":"Dkt. No. - By Porter","freight":"PAID","insurance":"Covered","particulars":"1 TB HDD External Seagate Expansion (STKM1000400) S/No: NT1FKCMT","qty":"01 Nos.","remarks":"For Sale","preparedBy":"Swati","checkedBy":"Swati","status":"Delivered"}],"invoices":[{"id":"ASPL/26-27/7","copyType":"ORIGINAL FOR RECIPIENT","dated":"14-Apr-26","ewayBill":"721624692201","irn":"1b69551280fb55422274e9dddc64831a04ca21be124c095280c7b9874e458cdd","ackNo":"172619989299079","ackDate":"14-Apr-26","deliveryNote":"6504","deliveryNoteDate":"14-Apr-26","paymentTerms":"45 Days","buyerOrderNo":"PO-IDAKP-26003006","orderDate":"24-Mar-26","dispatchedThrough":"By Porter","destination":"SP Infocity","buyerName":"Concentrix Daksh Services India Private Limited, HR","buyerAddress":"3rd (Tower A) & 7th Floor (Tower A&B), In SP Infocity, Industrial Plot 243, Udyog Vihar, Dundahera, Gurugram-122016","buyerGstin":"06AABCD4187D1ZW","buyerState":"Haryana, Code: 06","description":"IT Passive Cabling Work For 5th Floor, Tower-A, SP Infocity Gurgaon - New Cabling (CS 1375055-YL/BL Modular Jacks, Patch Cords, Patch Panels, Existing 460 Workstations)","hsn":"85444992","qty":1,"unit":"NO.","rate":503890,"discPct":0,"igstRate":18,"signatory":"Sanjai Kumar Vishwakarma","status":"Pending"},{"id":"ASPL/26-27/8","copyType":"ORIGINAL FOR RECIPIENT","dated":"20-Apr-26","ewayBill":"721624692880","irn":"9a11551280fb55422274e9dddc64831a04ca21be124c095280c7b9874e459aa","ackNo":"172619989311204","ackDate":"20-Apr-26","deliveryNote":"6590","deliveryNoteDate":"14-May-26","paymentTerms":"30 Days","buyerOrderNo":"PO-BAIF-9910","orderDate":"10-Apr-26","dispatchedThrough":"By Porter","destination":"Gurugram","buyerName":"British Asian Indian Foundation","buyerAddress":"302, Third Floor, Suncity Business Tower, Sector-54, Golf Course Road, Gurugram, Haryana - 122003","buyerGstin":"06AAECB4412K1Z5","buyerState":"Haryana, Code: 06","description":"1 TB HDD External Seagate Expansion (STKM1000400) S/No: NT1FKCMT","hsn":"84717020","qty":1,"unit":"NO.","rate":6400,"discPct":0,"igstRate":18,"signatory":"Sanjai Kumar Vishwakarma","status":"Paid"},{"id":"ASPL/26-27/9","copyType":"ORIGINAL FOR RECIPIENT","dated":"14-Apr-26","ewayBill":"","irn":"0901042c38b38b4acbef3fac6f642f16652eab5592e392936f6156e19f4a07ca","ackNo":"172619989741800","ackDate":"14-Apr-26","deliveryNote":"6476","deliveryNoteDate":"8-Apr-26","paymentTerms":"ONLINE","buyerOrderNo":"PO-IDAKP-26003006","orderDate":"24-Mar-26","dispatchedThrough":"BY PORTER","destination":"SP INFOCITY","buyerName":"Concentrix Daksh Services India Private Limited, HR","buyerAddress":"3rd (Tower A) & 7th Floor (Tower A&B), In SP Infocity, Industrial Plot 243, Udyog Vihar, Dundahera, Gurugram-122016","buyerGstin":"06AABCD4187D1ZW","buyerState":"Haryana, Code: 06","description":"IT Passive Cabling Work FOR 5TH FLOOR, TOWER-A, SP INFOCITY, GGN - NEW CABLING (CS 884036314/10 CAT-6 UTP CABLE - 10 BOX)","hsn":"85444992","qty":1,"unit":"NO.","rate":91500,"discPct":0,"igstRate":18,"signatory":"Sanjai Kumar Vishwakarma","status":"Pending"},{"id":"ASPL/26-27/10","copyType":"ORIGINAL FOR RECIPIENT","dated":"14-Apr-26","ewayBill":"761624719049","irn":"0f2674c2034df1b40f98623577dd26960a694dee6945e5beb0ccd616d6fe16a2","ackNo":"172619989922140","ackDate":"14-Apr-26","deliveryNote":"6462, 6494, 6504","deliveryNoteDate":"7-Apr-26, 11-Apr-26, 14-Apr-26","paymentTerms":"45 DAYS","buyerOrderNo":"PO-IDAKP-26003006","orderDate":"24-Mar-26","dispatchedThrough":"BY PORTER","destination":"SP INFOCITY","buyerName":"Concentrix Daksh Services India Private Limited, HR","buyerAddress":"3rd (Tower A) & 7th Floor (Tower A&B), In SP Infocity, Industrial Plot 243, Udyog Vihar, Dundahera, Gurugram-122016","buyerGstin":"06AABCD4187D1ZW","buyerState":"Haryana, Code: 06","description":"IT Passive Cabling Work For 5th Floor, Tower-A, SP Infocity, Gurgaon - NEW CABLING (CS 884036314/10 Cat-6 Utp CABLE - 13 BOX, CS 235001-2 Dual FAce Plate 3x3 200 Nos.), EXISTING WORKSTATIONS (CS 235001-2 Dual Face Plate 3x3 - 200 Nos.), LOCAL COMPONENTS (Cable Tie 200mm 30 Pkts.)", "hsn":"85444992","qty":1,"unit":"NO.","rate":168850,"discPct":0,"igstRate":18,"signatory":"Sanjai Kumar Vishwakarma","status":"Pending"}],"pos":[{"id":"PO-IDAKP-26003006","vendor":"CommScope India Pvt. Ltd.","item":"Cat6A Cabling & Patch Panels","amount":345000,"status":"Open"},{"id":"PO-AT-2604","vendor":"Seagate Distributors Delhi","item":"1 TB External HDD Stock","amount":48000,"status":"Closed"}],"skus":[{"code":"SKU-8544","name":"IT Passive Cabling Kit (Tower-A)","hsn":"85444992","stock":18,"rate":503890},{"code":"SKU-HDD1T","name":"Seagate Expansion 1TB HDD","hsn":"84717020","stock":12,"rate":6400}],"expenses":[{"id":"EXP-101","category":"Logistics & Porter","vendor":"Porter Enterprise","amount":14200,"date":"14-Apr-26"},{"id":"EXP-102","category":"Office & Tower Ops","vendor":"Pragati Devika Facilities","amount":38500,"date":"01-Apr-26"}],"hr":[{"id":"EMP-101","name":"Sanjai Kumar Vishwakarma","role":"Authorized Signatory / Operations","department":"Operations","attendance":"Present","salary":85000,"phone":"+91-98110-00101"},{"id":"EMP-102","name":"Swati Sharma","role":"Dispatch & Billing Coordinator","department":"Logistics & Accounts","attendance":"Present","salary":42000,"phone":"+91-98110-00102"}],"service":[{"id":"SRV-901","date":"16-Apr-26","client":"Concentrix Daksh Services India Pvt. Ltd.","asset":"Tower-A Patch Panel & RJ45 Rack","engineer":"Rahul Verma","sla":"4h Critical","status":"Open","notes":"Port labeling & continuity verification after cabling."},{"id":"SRV-902","date":"12-Apr-26","client":"British Asian Indian Foundation","asset":"Seagate External 1TB Backup Unit","engineer":"Swati Sharma","sla":"24h Standard","status":"Closed","notes":"Handover & health check completed."}]},KEY='aerotech_preview_v7';
-const brandLogo=document.getElementById('brand-logo');if(brandLogo)brandLogo.src=LOGO;
-let S=JSON.parse(JSON.stringify(SEED)),cur='Overview',f='All';
-SEED.customers=[...new Map(SEED.invoices.map(i=>[i.buyerName,{name:i.buyerName,address:i.buyerAddress,gstin:i.buyerGstin,state:i.buyerState}])).values()].map((c,n)=>({id:'CUS-00'+(n+1),...c}));S.customers=JSON.parse(JSON.stringify(SEED.customers));
-Object.assign(SEED.invoices[0],{consigneeName:'',consigneeAddress:'',referenceNo:'',otherReferences:'',dispatchDocNo:'',termsOfDelivery:''});
-Object.assign(SEED.challans[0],{date:'13/05/26',issuedTo:'Concentrix Daksh Services India Private Limited, HR',address:'3rd (Tower A) & 7th Floor (Tower A & B) in SP Infocity, Industrial Plot 243, Udyog Vihar, Dundahera, Gurugram-122016',stateCode:'06',gstin:'06AABCD4187D1ZW',carrier:'',poNo:'',particulars:'884036314/10 Netconnect Cat 6 305 Mtr LSZH Cable Box Grey',qty:'1 Nos.',remarks:'For Sales',docketNo:'By Hand',freight:'NA',insurance:'',preparedBy:'',checkedBy:''});
-const ITEMS=['Cat6 UTP Cable Box 305 m','24-Port Patch Panel','8-Port PoE Switch','9U Wall Mount Rack','RJ45 Modular Jacks (pack of 50)','Single Mode Fibre Patch Cord','1 kVA Online UPS','Wi-Fi 6 Access Point','Dual Face Plate 3x3','SFP Transceiver Module'],PEOPLE=['Amit Sharma','Priya Nair','Rohit Bansal','Neha Gupta','Karan Malhotra','Sneha Iyer','Vikas Yadav','Pooja Mehta','Arjun Kapoor','Ritu Chauhan'],VEND=['Orbit Cable Supplies','Meridian Network Traders','Skyline Infra Parts','Prism IT Distributors','Vertex Electricals','Zenith Rack Works','Falcon Fibre House','Apex Power Systems','Quanta Components','Delta Office Services'],PLACE=['Sector-18','Udyog Vihar Phase 1','Sector-44','DLF Phase 3','Sector-32','MG Road','Sector-48','Sohna Road','Sector-29','Golf Course Road'],ROLE=['Network Engineer','Accounts Executive','Field Technician','Sales Executive','Project Coordinator','HR Executive','Cabling Technician','Store Keeper','Service Engineer','Office Administrator'],DEPT=['Service','Accounts','Service','Sales','Operations','HR','Operations','Stores','Service','Admin'],EXP=['Travel','Courier','Tools','Internet','Stationery','Electricity','Vehicle Fuel','Staff Welfare','Repairs','Printing'],ISSUE=['Network port not working','Patch panel labelling','Switch rebooting often','Wi-Fi coverage gap','Cable fault on workstation','Rack cleanup request','UPS backup failure','Fibre link down','New desk cabling','CCTV cable check'];
-for(let n=1;n<=10;n++){const p=String(n).padStart(2,'0'),name=['Bluepine Infotech','Kestrel Logistics','Marigold Healthcare','Silverbrook Foods','Northwind Textiles','Indigo Crest Realty','Saffron Peak Consulting','Lotusfield Education','Copperleaf Motors','Riverstone Analytics'][n-1]+' Pvt. Ltd.',dt=`${String(26-n*2).padStart(2,'0')}-Dec-26`,item=ITEMS[n-1],amt=5000*n;
-const add=(k,o)=>SEED[k].push({...SEED[k][0],...o});
-add('customers',{id:'CUS-'+String(n+2).padStart(3,'0'),name,address:PLACE[n-1]+', Gurugram',gstin:'SAMPLE-GSTIN-'+p,state:'Haryana, Code: 06'});
-add('sales',{id:'SO-26-0'+(15+n),date:dt,customer:name,contact:PEOPLE[n%10],item,amount:amt,stage:n%2?'Proposal':'Won'});
-add('pos',{id:`PO/${name.slice(0,3).toUpperCase()}/${[482,17,9031,256,73,6410,128,5,777,39][n-1]}`,vendor:name,item,amount:amt,status:n%3?'Open':'Closed'});
-add('invoices',{sample:true,id:'ASPL/26-27/'+(10+n),dated:dt,ewayBill:'',irn:'SAMPLE',ackNo:'SAMPLE',ackDate:dt,deliveryNote:String(6590+n),deliveryNoteDate:dt,buyerOrderNo:'PO/SAMPLE/'+p,orderDate:dt,buyerName:name,buyerAddress:PLACE[n-1]+', Gurugram',buyerGstin:'SAMPLE-GSTIN-'+p,description:item,rate:amt,status:n%2?'Pending':'Paid'});
-add('challans',{sample:true,carrier:'By Porter',gstin:'SAMPLE-GSTIN-'+p,poNo:'PO/SAMPLE/'+p,qty:n+' Nos.',id:String(6590+n),date:dt,issuedTo:name,address:PLACE[n-1]+', Gurugram',particulars:item,status:n%2?'Pending':'Delivered'});
-add('expenses',{id:'EXP-'+(102+n),category:EXP[n-1],vendor:VEND[n-1],amount:500*n,date:dt});
-add('skus',{code:'SKU-'+(8544+n),name:item,hsn:'85444992',stock:n*3,rate:amt});
-add('hr',{id:'EMP-'+(102+n),name:PEOPLE[n-1],role:ROLE[n-1],department:DEPT[n-1],attendance:n%4?'Present':'Absent',salary:20000+n*1000,phone:'0000000000'});
-add('service',{id:'SRV-'+(902+n),date:dt,client:name,asset:item,engineer:['Sanjai','Swati','Rahul Verma'][n%3],sla:n%3?'24h Standard':'4h Critical',status:n%5?'Open':'Closed',notes:ISSUE[n-1]})}
-S=JSON.parse(JSON.stringify(SEED));
-try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.invoices)S=x}catch(e){}
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),inr=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const LC={invoices:[['description','Description'],['hsn','HSN/SAC'],['qty','Qty',1],['unit','Unit'],['rate','Rate',1]],challans:[['particulars','Particulars'],['qty','Qty'],['remarks','Remarks']],sales:[['item','Item'],['qty','Qty',1],['rate','Rate',1]]};
-function lines(k,r){return r.items||[k=='sales'?{item:r.item,qty:1,rate:r.amount}:Object.fromEntries(LC[k].map(c=>[c[0],r[c[0]]]))]}
-function row(k,l){return `<div class="ln">${LC[k].map(([c,n,num])=>`<label>${n}<input data-c="${c}" ${num?'type="number" step="any" min="0"':''} value="${esc(l[c]??'')}"></label>`).join('')}<button type="button" class="go alt" onclick="if(this.closest('#lines').children.length>1)this.parentNode.remove()">Remove</button></div>`}
-function addLine(k){document.getElementById('lines').insertAdjacentHTML('beforeend',row(k,{invoices:{hsn:'85444992',qty:1,unit:'NO.'},challans:{qty:'01 Nos.',remarks:'For Sale'},sales:{qty:1}}[k]))}
-const base=i=>lines('invoices',i).reduce((s,l)=>s+l.qty*l.rate,0)*(1-i.discPct/100),total=i=>base(i)*(1+i.igstRate/100);
-const M={'Customers':['customers','id name address gstin state'],'Delivery Challans':['challans','id date issuedTo particulars qty carrier status'],'Tax Invoices':['invoices','id dated buyerName total status'],'Sales Orders':['sales','id date customer item amount stage'],'Human Resource':['hr','id name role department attendance salary phone'],'Service':['service','id date client asset engineer sla status notes'],'Purchase Orders':['pos','id vendor item amount status'],'Inventory / SKUs':['skus','code name hsn stock rate'],'Expenses':['expenses','id category vendor amount date']};
-const label=k=>k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase());
-const pill=r=>`<span class="pill ${/closed|paid|delivered|won|present/i.test(r)?'ok':/open|pending/i.test(r)?'warn':''}">${esc(r)}</span>`;
-const crit=t=>/4h|critical/i.test(t.sla),kind=t=>t.status=='Closed'?'Closed':crit(t)?'Critical Open':'Standard Open';
-const age=s=>Math.max(0,Math.round((Date.UTC(2026,11,25)-Date.parse((/^\d{4}-/.test(s)?s:s.replace(/-/g,' ').replace(/(\d\d)$/,'20$1'))+(/^\d{4}-/.test(s)?'':' UTC')))/864e5))||0;
-let pick=null,DR=[];
-async function exportTickets(){
-const q=document.getElementById('q').value.trim().toLowerCase();
-const rows=S.service.filter(r=>JSON.stringify(r).toLowerCase().includes(q)&&(f=='All'||kind(r)==f)&&(!pick||pick.ids.includes(r.id)));
-const cell=x=>{let s=String(x??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
-const data='\ufeff'+[['Ticket No','Opened Date','Customer','Asset','Owner','SLA','Status','Days Pending','Summary'],...rows.map(t=>[t.id,t.date,t.client,t.asset,t.engineer,t.sla,t.status,t.status=='Closed'?'':age(t.date),t.notes])].map(r=>r.map(cell).join(',')).join('\r\n');
-const filename='aerotech_service_tickets.csv';
-try{const dl=window.claude?.use?await window.claude.use('downloads'):null;
-if(dl){await dl.save({filename,data});return}
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(e){}}
-function drill(i){pick=DR[i];f='All';show('Service')}
-function analytics(){DR=[];const o=S.service.filter(t=>t.status!='Closed').map(t=>({...t,days:age(t.date)})).sort((a,b)=>b.days-a.days);
-const bars=(title,groups)=>{const m=Math.max(1,...groups.map(g=>g[1].length));return `<div class="panel"><b>${title}</b>${groups.map(([n,l])=>{const c=l.filter(crit).length;DR.push({label:title+': '+n,ids:l.map(t=>t.id)});return `<div class="br click" onclick="drill(${DR.length-1})"><span>${esc(n)}</span><div class="st"><i style="width:${c/m*100}%;background:#dc2626"></i><i style="width:${(l.length-c)/m*100}%;background:#2e3192"></i></div><b>${l.length}</b></div>`}).join('')}<p class="key"><span style="color:#dc2626">■</span> 4h Critical &nbsp; <span style="color:#2e3192">■</span> 24h Standard</p></div>`};
-return `<h3 class="sec">Service analytics · ${o.length} pending tickets</h3><div class="duo">${bars('Pending since (days)',[['0–3',0,3],['4–7',4,7],['8–15',8,15],['Over 15',16,1e9]].map(([n,a,b])=>[n,o.filter(t=>t.days>=a&&t.days<=b)]))}${bars('Pending by engineer',[...new Set(o.map(t=>t.engineer))].map(e=>[e,o.filter(t=>t.engineer==e)]))}</div><div class="card" style="margin-top:18px"><div class="row"><b>Oldest pending tickets</b><button class="go" onclick="show('Service')">Open Service</button></div><table><tr><th>Ticket</th><th>Customer</th><th>SLA</th><th>Engineer</th><th>Days pending</th></tr>${o.slice(0,5).map(t=>`<tr class="click" onclick="show('Service');edit(S.service.findIndex(x=>x.id=='${esc(t.id)}'))"><td>${esc(t.id)}</td><td>${esc(t.client)}</td><td>${esc(t.sla)}</td><td>${esc(t.engineer)}</td><td>${t.days}</td></tr>`).join('')}</table></div>`}
-function table(p){const[k,c]=M[p],cols=c.split(' '),q=document.getElementById('q').value.trim().toLowerCase();
-const rows=S[k].map((r,i)=>[r,i]).filter(([r])=>JSON.stringify(r).toLowerCase().includes(q)&&(k!='service'||(f=='All'||kind(r)==f)&&(!pick||pick.ids.includes(r.id))));
-const G=GROUPS.find(g=>g[1].includes(p));return `${G[1].length>1?`<div class="tabs">${G[1].map(x=>`<button class="${x==p?'on':''}" onclick="show('${x}')">${x}</button>`).join('')}</div>`:''}<div class="card"><div class="row"><b>${p}</b><span>${k=='service'?'<button class="go alt" onclick="exportTickets()">Export to Excel</button> ':''}<button class="go" onclick="edit(-1)">Create New</button></span></div><table><tr>${cols.map(x=>`<th>${label(x)}</th>`).join('')}<th>Actions</th></tr>${rows.map(([r,i])=>`<tr>${cols.map((x,n)=>`<td>${!n?`<button class="id" onclick="${DOC.includes(k)?'view':'edit'}(${i})">${esc(r[x])}</button>`:x=='total'?inr(total(r)):/amount|salary|rate/.test(x)?inr(r[x]):/status|stage|attendance/.test(x)?pill(r[x]):esc(r[x])}</td>`).join('')}<td><button class="go alt" onclick="edit(${i})">Edit</button>${DOC.includes(k)?` <button class="go" onclick="view(${i})">Print</button>`:''}</td></tr>`).join('')}</table></div>`}
-function body(){
-if(cur=='Overview'){const r0=n=>'₹'+Math.round(n).toLocaleString('en-IN'),I=S.invoices,sum=(a,fn)=>a.reduce((s,x)=>s+fn(x),0);
-const rev=sum(I,base),all=sum(I,total),gst=all-rev,pen=sum(I.filter(i=>i.status!='Paid'),total),ex=sum(S.expenses,e=>e.amount),net=rev-ex,pc=all?Math.round(pen/all*100):0,mx=Math.max(1,rev,pen,ex);
-return `<div class="cards">${[['Taxable Revenue',rev,`Across ${I.length} tax invoices`,'#0b63b8','Tax Invoices'],['Pending Receivable',pen,'Unpaid & overdue incl. IGST','#d97706','Tax Invoices'],['GST Collected',gst,'Output IGST liability','#0f766e','Tax Invoices'],['Operating Expenses',ex,`${S.expenses.length} ledger entries`,'#dc2626','Expenses'],['Net Margin',net,'Revenue minus expenses','#1e293b','Overview']].map(([a,v,s,c,p])=>`<button style="border-top-color:${c}" onclick="show('${p}')"><em>${a}</em><strong>${r0(v)}</strong><span>${s}</span></button>`).join('')}</div><div class="duo"><div class="panel"><b>Financial Breakdown (SVG)</b>${[['Revenue',rev,'#0b63b8,#38bdf8'],['Receivable',pen,'#d97706,#facc15'],['Expenses',ex,'#dc2626,#fb7185']].map(([a,v,g])=>`<div class="br click" onclick="show('${a=='Expenses'?'Expenses':'Tax Invoices'}')"><span>${a}</span><div><i style="width:${v/mx*100}%;background:linear-gradient(90deg,${g})"></i></div><b>${r0(v)}</b></div>`).join('')}</div><div class="panel share click" onclick="show('Tax Invoices')"><svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="59" r="50" fill="none" stroke="#e2e8f0" stroke-width="17"/><circle cx="59" cy="59" r="50" fill="none" stroke="#d97706" stroke-width="17" pathLength="100" stroke-dasharray="${pc} 100" transform="rotate(-90 59 59)"/><text x="59" y="66" text-anchor="middle" font-size="19" font-weight="700">${pc}%</text></svg><div><b>Pending Receivable Share</b><p>Share of total invoiced value currently awaiting customer settlement.</p><strong>Pending: ${r0(pen)}</strong></div></div></div>${analytics()}`}
-if(cur!='Service')return table(cur);
-const n=x=>S.service.filter(t=>x=='All'||kind(t)==x).length;
-return `${pick?`<p><b>${esc(pick.label)}</b> <button class="go alt" onclick="pick=null;show(cur)">Show all tickets</button></p>`:''}<div class="k">${['All','Critical Open','Standard Open','Closed'].map(x=>`<button class="${f==x?'on':''}" onclick="pick=null;f='${x}';show(cur)">${x}<b>${n(x)}</b></button>`).join('')}</div><div class="g">${[[true,'4h Critical','#dc2626'],[false,'24h Standard','#2563eb']].map(([c,name,col])=>{const a=S.service.filter(t=>crit(t)==c),o=a.filter(t=>t.status!='Closed').length,z=a.length-o,m=Math.max(1,o,z,S.service.length-a.length);return `<div class="card"><b>${name}</b> · Open: ${o} · Closed: ${z}<div class="bars"><i style="height:${o/m*100}%;background:${col}"></i><i style="height:${z/m*100}%;background:#64748b"></i></div></div>`}).join('')}</div>`+table(cur)}
-const SUB={'Overview':'Receivables, expenses and service analytics'};
-const DOC=['invoices','challans','pos'];
-const GROUPS=[['Overview',['Overview']],['Sales',['Sales Orders','Purchase Orders','Customers']],['Accounts',['Tax Invoices','Delivery Challans','Expenses']],['Inventory / SKUs',['Inventory / SKUs']],['Service',['Service']],['Human Resource',['Human Resource']]];
-function show(p){cur=p;const g=GROUPS.find(g=>g[1].includes(p));t.textContent=g[0];st.textContent=p=='Overview'?SUB[p]:g[1].length>1?p:'';v.innerHTML=body();document.getElementById('n').innerHTML=GROUPS.map(([a,l])=>`<button class="${a==g[0]?'on':''}" onclick="pick=null;show('${l[0]}')">${a}</button>`).join('')}
-const today='25-Dec-26';
-function nextId(k){const m=S[k].map(r=>String(r.id??r.code).match(/^(.*?)(\d+)$/)).filter(Boolean);if(!m.length)return'';const[,p,n]=m[m.length-1];return p+String(Math.max(...m.filter(x=>x[1]==p).map(x=>+x[2]))+1).padStart(n.length,'0')}
-const NAMES={service:{id:'Ticket No',client:'Customer (Customer DB)',engineer:'Owner',date:'Opened Date',notes:'Summary'}};
-const CUST=['customer','buyerName','issuedTo','client'];
-function fields(k){if(k=='service')return'id client sla engineer status date notes'.split(' ');return Object.keys(SEED[k][0]).filter(a=>!['file','fileName','items','sample'].includes(a)&&!(LC[k]&&(LC[k].some(c=>c[0]==a)||k=='sales'&&a=='amount')))}
-function blank(k){const r={};for(const a of fields(k))r[a]=typeof SEED[k][0][a]=='number'?0:'';
-r[k=='skus'?'code':'id']=k=='pos'?'':nextId(k);for(const a of['date','dated','orderDate','ackDate','deliveryNoteDate'])if(a in r)r[a]=today;
-const def={qty:k=='invoices'?1:r.qty,igstRate:18,unit:'NO.',copyType:'ORIGINAL FOR RECIPIENT',signatory:'Sanjai Kumar Vishwakarma',engineer:'Sanjai',sla:'4h Critical',preparedBy:'Swati',checkedBy:'Swati'};for(const a in def)if(a in r)r[a]=def[a];return r}
-function edit(i){const k=M[cur][0],r=i<0?blank(k):S[k][i],N=NAMES[k]||{};
-const opts={sla:['4h Critical','24h Standard'],status:k=='invoices'?['Pending','Paid']:k=='challans'?['Pending','Delivered']:['Open','Closed']};
-let grid='',wide='';for(const a of fields(k)){const b=r[a]??'',l=N[a]||label(a);
-if(/notes|description|particulars|address|buyerAddress/i.test(a))wide+=`<label>${l}<textarea name="${a}" rows="3">${esc(b)}</textarea></label>`;
-else if(opts[a]||(CUST.includes(a)&&k!='customers')){const o=opts[a]||S.customers.map(c=>c.name);grid+=`<label>${l}<select name="${a}" ${CUST.includes(a)?'onchange="fill(this)"':''}>${[...new Set([b||o[0],...o])].map(x=>`<option ${x==b?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`}
-else grid+=`<label>${l}<input name="${a}" ${typeof SEED[k][0][a]=='number'?'type="number" step="any"':''} ${a=='id'||a=='code'?'required':''} value="${esc(b)}"></label>`}
-if(k=='pos')grid+=`<label>Attach customer PO (PDF/JPEG, max 1.5 MB)<input type="file" id="att" accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg">${r.fileName?`<small>Attached: ${esc(r.fileName)}</small>`:''}</label>`;
-const what={service:'Service Ticket',pos:'Purchase Order',sales:'Sales Order',hr:'Employee',invoices:'Tax Invoice',challans:'Delivery Challan',customers:'Customer',skus:'SKU',expenses:'Expense'}[k];
-d.innerHTML=`<div class="tk"><div class="tkh"><span><img src="${LOGO}" alt="" height="48"> <b>${i<0?'Create':'Edit'} ${what}</b></span><button type="button" class="go alt" onclick="d.close()">Close</button></div><form onsubmit="save(event,${i})"><div class="tkg">${grid}</div>${wide}${LC[k]?`<h4>Line items</h4><div id="lines">${(i<0?[{invoices:{hsn:'85444992',qty:1,unit:'NO.'},challans:{qty:'01 Nos.',remarks:'For Sale'},sales:{qty:1}}[k]]:lines(k,r)).map(l=>row(k,l)).join('')}</div><p><button type="button" class="go alt" onclick="addLine('${k}')">+ Add line item</button></p>`:''}<p id="msg" role="alert"></p><button class="go">Save ${what.replace('Service ','')}</button></form></div>`;
-if(i<0){const s=d.querySelector('select[onchange]');if(s)fill(s)}d.showModal()}
-function fill(s){const c=S.customers.find(c=>c.name==s.value),f=s.form.elements;if(!c)return;for(const[a,x]of[['buyerAddress',c.address],['buyerGstin',c.gstin],['buyerState',c.state],['address',c.address],['gstin',c.gstin],['stateCode',(c.state||'').replace(/\D/g,'')]])if(f[a])f[a].value=x}
-async function save(e,i){e.preventDefault();const form=e.target,k=M[cur][0],key=k=='skus'?'code':'id',r={...(i<0?blank(k):S[k][i])};
-for(const el of form.elements)if(el.name)r[el.name]=typeof SEED[k][0][el.name]=='number'?Number(el.value):el.value.trim();
-if(LC[k]){r.items=[...form.querySelectorAll('.ln')].map(w=>Object.fromEntries(LC[k].map(([c,,num])=>{const x=w.querySelector(`[data-c=${c}]`).value.trim();return[c,num?Number(x):x]})));
-const join=c=>r.items.map(l=>l[c]).join('; ');
-if(k=='invoices')r.description=join('description');
-if(k=='challans'){r.particulars=join('particulars');r.qty=join('qty');r.remarks=join('remarks')}
-if(k=='sales'){r.item=join('item');r.amount=r.items.reduce((s,l)=>s+l.qty*l.rate,0)}}
-if(S[k].some((x,j)=>j!=i&&x[key]==r[key])){msg.textContent='That number already exists.';return}
-const file=form.querySelector('#att')?.files[0];
-if(file){if(!/pdf|jpeg/.test(file.type)||file.size>1.5e6){msg.textContent='Choose a PDF or JPEG under 1.5 MB.';return}
-r.file=await new Promise(ok=>{const x=new FileReader();x.onload=()=>ok(x.result);x.readAsDataURL(file)});r.fileName=file.name}
-if(i<0){S[k].push(r);f='All'}else S[k][i]=r;
-let ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){ok=false}
-d.close();show(cur);if(!ok){d.innerHTML='<p>Saved for this visit only. Browser storage is full or blocked.</p><button class="go" onclick="d.close()">OK</button>';d.showModal()}}
-let oldTitle='';
-window.onbeforeprint=()=>{const x=d.open&&d.querySelector('.paper h3');if(!x)return;document.getElementById('pa').innerHTML=d.innerHTML;oldTitle=document.title;document.title=x.textContent};
-window.onafterprint=()=>{document.getElementById('pa').innerHTML='';if(oldTitle)document.title=oldTitle};
-function printDoc(){if(window.self===window.top)window.print();else pm.textContent='To print from this preview, use Export → PDF in the artifact menu, or open the downloaded HTML file and press Print.'}
-function words(n){const a=' One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen'.split(' '),b='  Twenty Thirty Forty Fifty Sixty Seventy Eighty Ninety'.split(' ');
-const w=n
+const LOGO = './logo.jpg';
+const brandLogo = document.getElementById('brand-logo');
+if (brandLogo) {
+  brandLogo.src = LOGO;
+  brandLogo.onerror = () => {
+    brandLogo.style.display = 'none';
+  };
+}
+
+const SEED = {
+  sales: [
+    { id: 'SO-26-014', date: '10-Apr-26', customer: 'Concentrix Daksh Services India Pvt. Ltd.', contact: 'IT Infra Procurement', item: 'Tower-A Passive Cabling & Patch Panels', amount: 503890, stage: 'Won' },
+    { id: 'SO-26-015', date: '18-Apr-26', customer: 'British Asian Indian Foundation', contact: 'Admin Desk', item: 'Annual Storage & Backup Expansion', amount: 96000, stage: 'Proposal' }
+  ],
+  challans: [
+    { id: '6590', date: '14.05.2026', issuedTo: 'British Asian Indian Foundation', address: '302, Third Floor, Suncity Business Tower, Sector-54, Golf Course Road, Gurugram, Haryana - 122003', carrier: 'By Porter', modeOfDispatch: 'By Courier / By Hand', docketNo: 'Dkt. No. - By Porter', freight: 'PAID', insurance: 'Covered', particulars: '1 TB HDD External Seagate Expansion (STKM1000400) S/No: NT1FKCMT', qty: '01 Nos.', remarks: 'For Sale', preparedBy: 'Swati', checkedBy: 'Swati', status: 'Delivered' }
+  ],
+  invoices: [
+    { id: 'ASPL/26-27/7', copyType: 'ORIGINAL FOR RECIPIENT', dated: '14-Apr-26', ewayBill: '721624692201', irn: '1b69551280fb55422274e9dddc64831a04ca21be124c095280c7b9874e458cdd', ackNo: '172619989299079', ackDate: '14-Apr-26', deliveryNote: '6504', deliveryNoteDate: '14-Apr-26', paymentTerms: '45 Days', buyerOrderNo: 'PO-IDAKP-26003006', orderDate: '24-Mar-26', dispatchedThrough: 'By Porter', destination: 'SP Infocity', buyerName: 'Concentrix Daksh Services India Private Limited, HR', buyerAddress: '3rd (Tower A) & 7th Floor (Tower A&B), In SP Infocity, Industrial Plot 243, Udyog Vihar, Dundahera, Gurugram-122016', buyerGstin: '06AABCD4187D1ZW', buyerState: 'Haryana, Code: 06', description: 'IT Passive Cabling Work For 5th Floor, Tower-A, SP Infocity Gurgaon - New Cabling (CS 1375055-YL/BL Modular Jacks, Patch Cords, Patch Panels, Existing 460 Workstations)', hsn: '85444992', qty: 1, unit: 'NO.', rate: 503890, discPct: 0, igstRate: 18, signatory: 'Sanjai Kumar Vishwakarma', status: 'Pending' },
+    { id: 'ASPL/26-27/8', copyType: 'ORIGINAL FOR RECIPIENT', dated: '20-Apr-26', ewayBill: '721624692880', irn: '9a11551280fb55422274e9dddc64831a04ca21be124c095280c7b9874e459aa', ackNo: '172619989311204', ackDate: '20-Apr-26', deliveryNote: '6590', deliveryNoteDate: '14-May-26', paymentTerms: '30 Days', buyerOrderNo: 'PO-BAIF-9910', orderDate: '10-Apr-26', dispatchedThrough: 'By Porter', destination: 'Gurugram', buyerName: 'British Asian Indian Foundation', buyerAddress: '302, Third Floor, Suncity Business Tower, Sector-54, Golf Course Road, Gurugram, Haryana - 122003', buyerGstin: '06AAECB4412K1Z5', buyerState: 'Haryana, Code: 06', description: '1 TB HDD External Seagate Expansion (STKM1000400) S/No: NT1FKCMT', hsn: '84717020', qty: 1, unit: 'NO.', rate: 6400, discPct: 0, igstRate: 18, signatory: 'Sanjai Kumar Vishwakarma', status: 'Paid' },
+    { id: 'ASPL/26-27/9', copyType: 'ORIGINAL FOR RECIPIENT', dated: '14-Apr-26', ewayBill: '', irn: '0901042c38b38b4acbef3fac6f642f16652eab5592e392936f6156e19f4a07ca', ackNo: '172619989741800', ackDate: '14-Apr-26', deliveryNote: '6476', deliveryNoteDate: '8-Apr-26', paymentTerms: 'ONLINE', buyerOrderNo: 'PO-IDAKP-26003006', orderDate: '24-Mar-26', dispatchedThrough: 'BY PORTER', destination: 'SP INFOCITY', buyerName: 'Concentrix Daksh Services India Private Limited, HR', buyerAddress: '3rd (Tower A) & 7th Floor (Tower A&B), In SP Infocity, Industrial Plot 243, Udyog Vihar, Dundahera, Gurugram-122016', buyerGstin: '06AABCD4187D1ZW', buyerState: 'Haryana, Code: 06', description: 'IT Passive Cabling Work FOR 5TH FLOOR, TOWER-A, SP INFOCITY, GGN - NEW CABLING (CS 884036314/10 CAT-6 UTP CABLE - 10 BOX)', hsn: '85444992', qty: 1, unit: 'NO.', rate: 91500, discPct: 0, igstRate: 18, signatory: 'Sanjai Kumar Vishwakarma', status: 'Pending' },
+    { id: 'ASPL/26-27/10', copyType: 'ORIGINAL FOR RECIPIENT', dated: '14-Apr-26', ewayBill: '761624719049', irn: '0f2674c2034df1b40f98623577dd26960a694dee6945e5beb0ccd616d6fe16a2', ackNo: '172619989922140', ackDate: '14-Apr-26', deliveryNote: '6462, 6494, 6504', deliveryNoteDate: '7-Apr-26, 11-Apr-26, 14-Apr-26', paymentTerms: '45 DAYS', buyerOrderNo: 'PO-IDAKP-26003006', orderDate: '24-Mar-26', dispatchedThrough: 'BY PORTER', destination: 'SP INFOCITY', buyerName: 'Concentrix Daksh Services India Private Limited, HR', buyerAddress: '3rd (Tower A) & 7th Floor (Tower A&B), In SP Infocity, Industrial Plot 243, Udyog Vihar, Dundahera, Gurugram-122016', buyerGstin: '06AABCD4187D1ZW', buyerState: 'Haryana, Code: 06', description: 'IT Passive Cabling Work For 5th Floor, Tower-A, SP Infocity, Gurgaon - NEW CABLING (CS 884036314/10 Cat-6 Utp CABLE - 13 BOX, CS 235001-2 Dual FAce Plate 3x3 200 Nos.), EXISTING WORKSTATIONS (CS 235001-2 Dual Face Plate 3x3 - 200 Nos.), LOCAL COMPONENTS (Cable Tie 200mm 30 Pkts.)', hsn: '85444992', qty: 1, unit: 'NO.', rate: 168850, discPct: 0, igstRate: 18, signatory: 'Sanjai Kumar Vishwakarma', status: 'Pending' }
+  ],
+  pos: [
+    { id: 'PO-IDAKP-26003006', vendor: 'CommScope India Pvt. Ltd.', item: 'Cat6A Cabling & Patch Panels', amount: 345000, status: 'Open' },
+    { id: 'PO-AT-2604', vendor: 'Seagate Distributors Delhi', item: '1 TB External HDD Stock', amount: 48000, status: 'Closed' }
+  ],
+  skus: [
+    { code: 'SKU-8544', name: 'IT Passive Cabling Kit (Tower-A)', hsn: '85444992', stock: 18, rate: 503890 },
+    { code: 'SKU-HDD1T', name: 'Seagate Expansion 1TB HDD', hsn: '84717020', stock: 12, rate: 6400 }
+  ],
+  expenses: [
+    { id: 'EXP-101', category: 'Logistics & Porter', vendor: 'Porter Enterprise', amount: 14200, date: '14-Apr-26' },
+    { id: 'EXP-102', category: 'Office & Tower Ops', vendor: 'Pragati Devika Facilities', amount: 38500, date: '01-Apr-26' }
+  ],
+  hr: [
+    { id: 'EMP-101', name: 'Sanjai Kumar Vishwakarma', role: 'Authorized Signatory / Operations', department: 'Operations', attendance: 'Present', salary: 85000, phone: '+91-98110-00101' },
+    { id: 'EMP-102', name: 'Swati Sharma', role: 'Dispatch & Billing Coordinator', department: 'Logistics & Accounts', attendance: 'Present', salary: 42000, phone: '+91-98110-00102' }
+  ],
+  service: [
+    { id: 'SRV-901', date: '16-Apr-26', client: 'Concentrix Daksh Services India Pvt. Ltd.', asset: 'Tower-A Patch Panel & RJ45 Rack', engineer: 'Rahul Verma', sla: '4h Critical', status: 'Open', notes: 'Port labeling & continuity verification after cabling.' },
+    { id: 'SRV-902', date: '12-Apr-26', client: 'British Asian Indian Foundation', asset: 'Seagate External 1TB Backup Unit', engineer: 'Swati Sharma', sla: '24h Standard', status: 'Closed', notes: 'Handover & health check completed.' }
+  ]
+};
+
+const KEY = 'aerotech_preview_v7';
+let cur = 'Overview', f = 'All';
+
+SEED.customers = [...new Map(SEED.invoices.map(i => [i.buyerName, { name: i.buyerName, address: i.buyerAddress, gstin: i.buyerGstin, state: i.buyerState }])).values()]
+  .map((c, n) => ({ id: 'CUS-00' + (n + 1), ...c }));
+
+Object.assign(SEED.invoices[0], { consigneeName: '', consigneeAddress: '', referenceNo: '', otherReferences: '', dispatchDocNo: '', termsOfDelivery: '' });
+Object.assign(SEED.challans[0], {
+  date: '13/05/26',
+  issuedTo: 'Concentrix Daksh Services India Private Limited, HR',
+  address: '3rd (Tower A) & 7th Floor (Tower A & B) in SP Infocity, Industrial Plot 243, Udyog Vihar, Dundahera, Gurugram-122016',
+  stateCode: '06',
+  gstin: '06AABCD4187D1ZW',
+  carrier: '',
+  poNo: '',
+  particulars: '884036314/10 Netconnect Cat 6 305 Mtr LSZH Cable Box Grey',
+  qty: '1 Nos.',
+  remarks: 'For Sales',
+  docketNo: 'By Hand',
+  freight: 'NA',
+  insurance: '',
+  preparedBy: '',
+  checkedBy: ''
+});
+
+const ITEMS = ['Cat6 UTP Cable Box 305 m', '24-Port Patch Panel', '8-Port PoE Switch', '9U Wall Mount Rack', 'RJ45 Modular Jacks (pack of 50)', 'Single Mode Fibre Patch Cord', '1 kVA Online UPS', 'Wi-Fi 6 Access Point', 'Dual Face Plate 3x3', 'SFP Transceiver Module'];
+const PEOPLE = ['Amit Sharma', 'Priya Nair', 'Rohit Bansal', 'Neha Gupta', 'Karan Malhotra', 'Sneha Iyer', 'Vikas Yadav', 'Pooja Mehta', 'Arjun Kapoor', 'Ritu Chauhan'];
+const VEND = ['Orbit Cable Supplies', 'Meridian Network Traders', 'Skyline Infra Parts', 'Prism IT Distributors', 'Vertex Electricals', 'Zenith Rack Works', 'Falcon Fibre House', 'Apex Power Systems', 'Quanta Components', 'Delta Office Services'];
+const PLACE = ['Sector-18', 'Udyog Vihar Phase 1', 'Sector-44', 'DLF Phase 3', 'Sector-32', 'MG Road', 'Sector-48', 'Sohna Road', 'Sector-29', 'Golf Course Road'];
+const ROLE = ['Network Engineer', 'Accounts Executive', 'Field Technician', 'Sales Executive', 'Project Coordinator', 'HR Executive', 'Cabling Technician', 'Store Keeper', 'Service Engineer', 'Office Administrator'];
+const DEPT = ['Service', 'Accounts', 'Service', 'Sales', 'Operations', 'HR', 'Operations', 'Stores', 'Service', 'Admin'];
+const EXP = ['Travel', 'Courier', 'Tools', 'Internet', 'Stationery', 'Electricity', 'Vehicle Fuel', 'Staff Welfare', 'Repairs', 'Printing'];
+const ISSUE = ['Network port not working', 'Patch panel labelling', 'Switch rebooting often', 'Wi-Fi coverage gap', 'Cable fault on workstation', 'Rack cleanup request', 'UPS backup failure', 'Fibre link down', 'New desk cabling', 'CCTV cable check'];
+
+for (let n = 1; n <= 10; n++) {
+  const p = String(n).padStart(2, '0');
+  const name = ['Bluepine Infotech', 'Kestrel Logistics', 'Marigold Healthcare', 'Silverbrook Foods', 'Northwind Textiles', 'Indigo Crest Realty', 'Saffron Peak Consulting', 'Lotusfield Education', 'Copperleaf Motors', 'Riverstone Analytics'][n - 1] + ' Pvt. Ltd.';
+  const dt = `${String(26 - n * 2).padStart(2, '0')}-Dec-26`;
+  const item = ITEMS[n - 1];
+  const amt = 5000 * n;
+  const add = (k, o) => SEED[k].push({ ...SEED[k][0], ...o });
+
+  add('customers', { id: 'CUS-' + String(n + 2).padStart(3, '0'), name, address: PLACE[n - 1] + ', Gurugram', gstin: 'SAMPLE-GSTIN-' + p, state: 'Haryana, Code: 06' });
+  add('sales', { id: 'SO-26-0' + (15 + n), date: dt, customer: name, contact: PEOPLE[n % 10], item, amount: amt, stage: n % 2 ? 'Proposal' : 'Won' });
+  add('pos', { id: `PO/${name.slice(0, 3).toUpperCase()}/${[482, 17, 9031, 256, 73, 6410, 128, 5, 777, 39][n - 1]}`, vendor: name, item, amount: amt, status: n % 3 ? 'Open' : 'Closed' });
+  add('invoices', { sample: true, id: 'ASPL/26-27/' + (10 + n), dated: dt, ewayBill: '', irn: 'SAMPLE', ackNo: 'SAMPLE', ackDate: dt, deliveryNote: String(6590 + n), deliveryNoteDate: dt, buyerOrderNo: 'PO/SAMPLE/' + p, orderDate: dt, buyerName: name, buyerAddress: PLACE[n - 1] + ', Gurugram', buyerGstin: 'SAMPLE-GSTIN-' + p, description: item, rate: amt, status: n % 2 ? 'Pending' : 'Paid' });
+  add('challans', { sample: true, carrier: 'By Porter', gstin: 'SAMPLE-GSTIN-' + p, poNo: 'PO/SAMPLE/' + p, qty: n + ' Nos.', id: String(6590 + n), date: dt, issuedTo: name, address: PLACE[n - 1] + ', Gurugram', particulars: item, status: n % 2 ? 'Pending' : 'Delivered' });
+  add('expenses', { id: 'EXP-' + (102 + n), category: EXP[n - 1], vendor: VEND[n - 1], amount: 500 * n, date: dt });
+  add('skus', { code: 'SKU-' + (8544 + n), name: item, hsn: '85444992', stock: n * 3, rate: amt });
+  add('hr', { id: 'EMP-' + (102 + n), name: PEOPLE[n - 1], role: ROLE[n - 1], department: DEPT[n - 1], attendance: n % 4 ? 'Present' : 'Absent', salary: 20000 + n * 1000, phone: '0000000000' });
+  add('service', { id: 'SRV-' + (902 + n), date: dt, client: name, asset: item, engineer: ['Sanjai', 'Swati', 'Rahul Verma'][n % 3], sla: n % 3 ? '24h Standard' : '4h Critical', status: n % 5 ? 'Open' : 'Closed', notes: ISSUE[n - 1] });
+}
+
+let S = JSON.parse(JSON.stringify(SEED));
+try {
+  const x = JSON.parse(localStorage.getItem(KEY));
+  if (x && x.invoices) S = x;
+} catch (e) {}
+
+const d = document.getElementById('d');
+const t = document.getElementById('t');
+const st = document.getElementById('st');
+const v = document.getElementById('v');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+
+const LC = {
+  invoices: [['description', 'Description'], ['hsn', 'HSN/SAC'], ['qty', 'Qty', 1], ['unit', 'Unit'], ['rate', 'Rate', 1]],
+  challans: [['particulars', 'Particulars'], ['qty', 'Qty'], ['remarks', 'Remarks']],
+  sales: [['item', 'Item'], ['qty', 'Qty', 1], ['rate', 'Rate', 1]]
+};
+
+function lines(k, r) {
+  return r.items || [k == 'sales' ? { item: r.item, qty: 1, rate: r.amount } : Object.fromEntries(LC[k].map(c => [c[0], r[c[0]]]))];
+}
+
+function row(k, l) {
+  return `<div class="ln">${LC[k].map(([c, n, num]) => `<label>${n}<input data-c="${c}" ${num ? 'type="number" step="any" min="0"' : ''} value="${esc(l[c] ?? '')}"></label>`).join('')}<button type="button" class="go alt" onclick="if(this.closest('#lines').children.length>1)this.parentNode.remove()">Remove</button></div>`;
+}
+
+function addLine(k) {
+  document.getElementById('lines').insertAdjacentHTML('beforeend', row(k, { invoices: { hsn: '85444992', qty: 1, unit: 'NO.' }, challans: { qty: '01 Nos.', remarks: 'For Sale' }, sales: { qty: 1 } }[k]));
+}
+
+const base = i => lines('invoices', i).reduce((s, l) => s + l.qty * l.rate, 0) * (1 - i.discPct / 100);
+const total = i => base(i) * (1 + i.igstRate / 100);
+const M = {
+  Customers: ['customers', 'id name address gstin state'],
+  'Delivery Challans': ['challans', 'id date issuedTo particulars qty carrier status'],
+  'Tax Invoices': ['invoices', 'id dated buyerName total status'],
+  'Sales Orders': ['sales', 'id date customer item amount stage'],
+  'Human Resource': ['hr', 'id name role department attendance salary phone'],
+  Service: ['service', 'id date client asset engineer sla status notes'],
+  'Purchase Orders': ['pos', 'id vendor item amount status'],
+  'Inventory / SKUs': ['skus', 'code name hsn stock rate'],
+  Expenses: ['expenses', 'id category vendor amount date']
+};
+const label = k => k.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
+const pill = r => `<span class="pill ${/closed|paid|delivered|won|present/i.test(r) ? 'ok' : /open|pending/i.test(r) ? 'warn' : ''}">${esc(r)}</span>`;
+const crit = t => /4h|critical/i.test(t.sla);
+const kind = t => t.status == 'Closed' ? 'Closed' : crit(t) ? 'Critical Open' : 'Standard Open';
+const age = s => Math.max(0, Math.round((Date.UTC(2026, 11, 25) - Date.parse((/^\d{4}-/.test(s) ? s : s.replace(/-/g, ' ').replace(/(\d\d)$/, '20$1')) + (/^\d{4}-/.test(s) ? '' : ' UTC'))) / 864e5)) || 0;
+
+let pick = null, DR = [];
+
+async function exportTickets() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const rows = S.service.filter(r => JSON.stringify(r).toLowerCase().includes(q) && (f == 'All' || kind(r) == f) && (!pick || pick.ids.includes(r.id)));
+  const cell = x => { let s = String(x ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const data = '\ufeff' + [['Ticket No', 'Opened Date', 'Customer', 'Asset', 'Owner', 'SLA', 'Status', 'Days Pending', 'Summary'], ...rows.map(t => [t.id, t.date, t.client, t.asset, t.engineer, t.sla, t.status, t.status == 'Closed' ? '' : age(t.date), t.notes])].map(r => r.map(cell).join(',')).join('\r\n');
+  const filename = 'aerotech_service_tickets.csv';
+  try {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data], { type: 'text/csv' }));
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } catch (e) {}
+}
+
+function drill(i) { pick = DR[i]; f = 'All'; show('Service'); }
+
+function analytics() {
+  DR = [];
+  const o = S.service.filter(t => t.status != 'Closed').map(t => ({ ...t, days: age(t.date) })).sort((a, b) => b.days - a.days);
+  const bars = (title, groups) => {
+    const m = Math.max(1, ...groups.map(g => g[1].length));
+    return `<div class="panel"><b>${title}</b>${groups.map(([n, l]) => {
+      const c = l.filter(crit).length;
+      DR.push({ label: title + ': ' + n, ids: l.map(t => t.id) });
+      return `<div class="br click" onclick="drill(${DR.length - 1})"><span>${esc(n)}</span><div class="st"><i style="width:${c / m * 100}%;background:#dc2626"></i><i style="width:${(l.length - c) / m * 100}%;background:#2e3192"></i></div><b>${l.length}</b></div>`;
+    }).join('')}<p class="key"><span style="color:#dc2626">■</span> 4h Critical &nbsp; <span style="color:#2e3192">■</span> 24h Standard</p></div>`;
+  };
+  return `<h3 class="sec">Service analytics · ${o.length} pending tickets</h3><div class="duo">${bars('Pending since (days)', [['0–3', 0, 3], ['4–7', 4, 7], ['8–15', 8, 15], ['Over 15', 16, 1e9]].map(([n, a, b]) => [n, o.filter(t => t.days >= a && t.days <= b)]))}${bars('Pending by engineer', [...new Set(o.map(t => t.engineer))].map(e => [e, o.filter(t => t.engineer == e)]))}</div><div class="card" style="margin-top:18px"><div class="row"><b>Oldest pending tickets</b><button class="go" onclick="show('Service')">Open Service</button></div><table><tr><th>Ticket</th><th>Customer</th><th>SLA</th><th>Engineer</th><th>Days pending</th></tr>${o.slice(0, 5).map(t => `<tr class="click" onclick="show('Service');edit(S.service.findIndex(x=>x.id=='${esc(t.id)}'))"><td>${esc(t.id)}</td><td>${esc(t.client)}</td><td>${esc(t.sla)}</td><td>${esc(t.engineer)}</td><td>${t.days}</td></tr>`).join('')}</table></div>`;
+}
+
+function table(p) {
+  const [k, c] = M[p], cols = c.split(' '), q = document.getElementById('q').value.trim().toLowerCase();
+  const rows = S[k].map((r, i) => [r, i]).filter(([r]) => JSON.stringify(r).toLowerCase().includes(q) && (k != 'service' || (f == 'All' || kind(r) == f) && (!pick || pick.ids.includes(r.id))));
+  const G = GROUPS.find(g => g[1].includes(p));
+  return `${G[1].length > 1 ? `<div class="tabs">${G[1].map(x => `<button class="${x == p ? 'on' : ''}" onclick="show('${x}')">${x}</button>`).join('')}</div>` : ''}<div class="card"><div class="row"><b>${p}</b><span>${k == 'service' ? '<button class="go alt" onclick="exportTickets()">Export to Excel</button> ' : ''}<button class="go" onclick="edit(-1)">Create New</button></span></div><table><tr>${cols.map(x => `<th>${label(x)}</th>`).join('')}<th>Actions</th></tr>${rows.map(([r, i]) => `<tr>${cols.map((x, n) => `<td>${!n ? `<button class="id" onclick="${DOC.includes(k) ? 'view' : 'edit'}(${i})">${esc(r[x])}</button>` : x == 'total' ? inr(total(r)) : /amount|salary|rate/.test(x) ? inr(r[x]) : /status|stage|attendance/.test(x) ? pill(r[x]) : esc(r[x])}</td>`).join('')}<td><button class="go alt" onclick="edit(${i})">Edit</button>${DOC.includes(k) ? ` <button class="go" onclick="view(${i})">Print</button>` : ''}</td></tr>`).join('')}</table></div>`;
+}
+
+function body() {
+  if (cur == 'Overview') {
+    const r0 = n => '₹' + Math.round(n).toLocaleString('en-IN'), I = S.invoices, sum = (a, fn) => a.reduce((s, x) => s + fn(x), 0);
+    const rev = sum(I, base), all = sum(I, total), gst = all - rev, pen = sum(I.filter(i => i.status != 'Paid'), total), ex = sum(S.expenses, e => e.amount), net = rev - ex, pc = all ? Math.round(pen / all * 100) : 0, mx = Math.max(1, rev, pen, ex);
+    return `<div class="cards">${[['Taxable Revenue', rev, `Across ${I.length} tax invoices`, '#0b63b8', 'Tax Invoices'], ['Pending Receivable', pen, 'Unpaid & overdue incl. IGST', '#d97706', 'Tax Invoices'], ['GST Collected', gst, 'Output IGST liability', '#0f766e', 'Tax Invoices'], ['Operating Expenses', ex, `${S.expenses.length} ledger entries`, '#dc2626', 'Expenses'], ['Net Margin', net, 'Revenue minus expenses', '#1e293b', 'Overview']].map(([a, v, s, c, p]) => `<button style="border-top-color:${c}" onclick="show('${p}')"><em>${a}</em><strong>${r0(v)}</strong><span>${s}</span></button>`).join('')}</div><div class="duo"><div class="panel"><b>Financial Breakdown (SVG)</b>${[['Revenue', rev, '#0b63b8,#38bdf8'], ['Receivable', pen, '#d97706,#facc15'], ['Expenses', ex, '#dc2626,#fb7185']].map(([a, v, g]) => `<div class="br click" onclick="show('${a == 'Expenses' ? 'Expenses' : 'Tax Invoices'}')"><span>${a}</span><div><i style="width:${v / mx * 100}%;background:linear-gradient(90deg,${g})"></i></div><b>${r0(v)}</b></div>`).join('')}</div><div class="panel share click" onclick="show('Tax Invoices')"><svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="59" r="50" fill="none" stroke="#e2e8f0" stroke-width="17"/><circle cx="59" cy="59" r="50" fill="none" stroke="#d97706" stroke-width="17" pathLength="100" stroke-dasharray="${pc} 100" transform="rotate(-90 59 59)"/><text x="59" y="66" text-anchor="middle" font-size="19" font-weight="700">${pc}%</text></svg><div><b>Pending Receivable Share</b><p>Share of total invoiced value currently awaiting customer settlement.</p><strong>Pending: ${r0(pen)}</strong></div></div></div>${analytics()}`;
+  }
+  if (cur != 'Service') return table(cur);
+  const n = x => S.service.filter(t => x == 'All' || kind(t) == x).length;
+  return `${pick ? `<p><b>${esc(pick.label)}</b> <button class="go alt" onclick="pick=null;show(cur)">Show all tickets</button></p>` : ''}<div class="k">${['All', 'Critical Open', 'Standard Open', 'Closed'].map(x => `<button class="${f == x ? 'on' : ''}" onclick="pick=null;f='${x}';show(cur)">${x}<b>${n(x)}</b></button>`).join('')}</div><div class="g">${[[true, '4h Critical', '#dc2626'], [false, '24h Standard', '#2563eb']].map(([c, name, col]) => { const a = S.service.filter(t => crit(t) == c), o = a.filter(t => t.status != 'Closed').length, z = a.length - o, m = Math.max(1, o, z, S.service.length - a.length); return `<div class="card"><b>${name}</b> · Open: ${o} · Closed: ${z}<div class="bars"><i style="height:${o / m * 100}%;background:${col}"></i><i style="height:${z / m * 100}%;background:#64748b"></i></div></div>`; }).join('')}</div>` + table(cur);
+}
+
+const SUB = { Overview: 'Receivables, expenses and service analytics' };
+const DOC = ['invoices', 'challans', 'pos'];
+const GROUPS = [['Overview', ['Overview']], ['Sales', ['Sales Orders', 'Purchase Orders', 'Customers']], ['Accounts', ['Tax Invoices', 'Delivery Challans', 'Expenses']], ['Inventory / SKUs', ['Inventory / SKUs']], ['Service', ['Service']], ['Human Resource', ['Human Resource']]];
+
+function show(p) {
+  cur = p;
+  const g = GROUPS.find(g => g[1].includes(p));
+  t.textContent = g[0];
+  st.textContent = p == 'Overview' ? SUB[p] : g[1].length > 1 ? p : '';
+  v.innerHTML = body();
+  document.getElementById('n').innerHTML = GROUPS.map(([a, l]) => `<button class="${a == g[0] ? 'on' : ''}" onclick="pick=null;show('${l[0]}')">${a}</button>`).join('');
+}
+
+const today = '25-Dec-26';
+function nextId(k) { const m = S[k].map(r => String(r.id ?? r.code).match(/^(.*?)(\d+)$/)).filter(Boolean); if (!m.length) return ''; const [, p, n] = m[m.length - 1]; return p + String(Math.max(...m.filter(x => x[1] == p).map(x => +x[2])) + 1).padStart(n.length, '0'); }
+const NAMES = { service: { id: 'Ticket No', client: 'Customer (Customer DB)', engineer: 'Owner', date: 'Opened Date', notes: 'Summary' } };
+const CUST = ['customer', 'buyerName', 'issuedTo', 'client'];
+function fields(k) { if (k == 'service') return 'id client sla engineer status date notes'.split(' '); return Object.keys(SEED[k][0]).filter(a => !['file', 'fileName', 'items', 'sample'].includes(a) && !(LC[k] && (LC[k].some(c => c[0] == a) || k == 'sales' && a == 'amount'))); }
+function blank(k) { const r = {}; for (const a of fields(k)) r[a] = typeof SEED[k][0][a] == 'number' ? 0 : ''; r[k == 'skus' ? 'code' : 'id'] = k == 'pos' ? '' : nextId(k); for (const a of ['date', 'dated', 'orderDate', 'ackDate', 'deliveryNoteDate']) if (a in r) r[a] = today; const def = { qty: k == 'invoices' ? 1 : r.qty, igstRate: 18, unit: 'NO.', copyType: 'ORIGINAL FOR RECIPIENT', signatory: 'Sanjai Kumar Vishwakarma', engineer: 'Sanjai', sla: '4h Critical', preparedBy: 'Swati', checkedBy: 'Swati' }; for (const a in def) if (a in r) r[a] = def[a]; return r; }
+
+function edit(i) {
+  const k = M[cur][0], r = i < 0 ? blank(k) : S[k][i], N = NAMES[k] || {};
+  const opts = { sla: ['4h Critical', '24h Standard'], status: k == 'invoices' ? ['Pending', 'Paid'] : k == 'challans' ? ['Pending', 'Delivered'] : ['Open', 'Closed'] };
+  let grid = '', wide = '';
+  for (const a of fields(k)) {
+    const b = r[a] ?? '', l = N[a] || label(a);
+    if (/notes|description|particulars|address|buyerAddress/i.test(a)) wide += `<label>${l}<textarea name="${a}" rows="3">${esc(b)}</textarea></label>`;
+    else if (opts[a] || (CUST.includes(a) && k != 'customers')) { const o = opts[a] || S.customers.map(c => c.name); grid += `<label>${l}<select name="${a}" ${CUST.includes(a) ? 'onchange="fill(this)"' : ''}>${[...new Set([b || o[0], ...o])].map(x => `<option ${x == b ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`; }
+    else grid += `<label>${l}<input name="${a}" ${typeof SEED[k][0][a] == 'number' ? 'type="number" step="any"' : ''} ${a == 'id' || a == 'code' ? 'required' : ''} value="${esc(b)}"></label>`;
+  }
+  if (k == 'pos') grid += `<label>Attach customer PO (PDF/JPEG, max 1.5 MB)<input type="file" id="att" accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg">${r.fileName ? `<small>Attached: ${esc(r.fileName)}</small>` : ''}</label>`;
+  const what = { service: 'Service Ticket', pos: 'Purchase Order', sales: 'Sales Order', hr: 'Employee', invoices: 'Tax Invoice', challans: 'Delivery Challan', customers: 'Customer', skus: 'SKU', expenses: 'Expense' }[k];
+  d.innerHTML = `<div class="tk"><div class="tkh"><span><img src="${LOGO}" alt="" height="48"> <b>${i < 0 ? 'Create' : 'Edit'} ${what}</b></span><button type="button" class="go alt" onclick="d.close()">Close</button></div><form onsubmit="save(event,${i})"><div class="tkg">${grid}</div>${wide}${LC[k] ? `<h4>Line items</h4><div id="lines">${(i < 0 ? [{ invoices: { hsn: '85444992', qty: 1, unit: 'NO.' }, challans: { qty: '01 Nos.', remarks: 'For Sale' }, sales: { qty: 1 } }[k]] : lines(k, r)).map(l => row(k, l)).join('')}</div><p><button type="button" class="go alt" onclick="addLine('${k}')">+ Add line item</button></p>` : ''}<p id="msg" role="alert"></p><button class="go">Save ${what.replace('Service ', '')}</button></form></div>`;
+  if (i < 0) { const s = d.querySelector('select[onchange]'); if (s) fill(s); }
+  d.showModal();
+}
+
+function fill(s) { const c = S.customers.find(c => c.name == s.value), f = s.form.elements; if (!c) return; for (const [a, x] of [['buyerAddress', c.address], ['buyerGstin', c.gstin], ['buyerState', c.state], ['address', c.address], ['gstin', c.gstin], ['stateCode', (c.state || '').replace(/\D/g, '')]]) if (f[a]) f[a].value = x; }
+
+async function save(e, i) {
+  e.preventDefault();
+  const form = e.target, k = M[cur][0], key = k == 'skus' ? 'code' : 'id', r = { ...(i < 0 ? blank(k) : S[k][i]) };
+  for (const el of form.elements) if (el.name) r[el.name] = typeof SEED[k][0][el.name] == 'number' ? Number(el.value) : el.value.trim();
+  if (LC[k]) {
+    r.items = [...form.querySelectorAll('.ln')].map(w => Object.fromEntries(LC[k].map(([c, , num]) => { const x = w.querySelector(`[data-c=${c}]`).value.trim(); return [c, num ? Number(x) : x]; })));
+    const join = c => r.items.map(l => l[c]).join('; ');
+    if (k == 'invoices') r.description = join('description');
+    if (k == 'challans') { r.particulars = join('particulars'); r.qty = join('qty'); r.remarks = join('remarks'); }
+    if (k == 'sales') { r.item = join('item'); r.amount = r.items.reduce((s, l) => s + l.qty * l.rate, 0); }
+  }
+  const msgEl = document.getElementById('msg');
+  if (S[k].some((x, j) => j != i && x[key] == r[key])) { if (msgEl) msgEl.textContent = 'That number already exists.'; return; }
+  const file = form.querySelector('#att')?.files[0];
+  if (file) {
+    if (!/pdf|jpeg/.test(file.type) || file.size > 1.5e6) { if (msgEl) msgEl.textContent = 'Choose a PDF or JPEG under 1.5 MB.'; return; }
+    r.file = await new Promise(ok => { const x = new FileReader(); x.onload = () => ok(x.result); x.readAsDataURL(file); });
+    r.fileName = file.name;
+  }
+  if (i < 0) { S[k].push(r); f = 'All'; } else S[k][i] = r;
+  let ok = true;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (x) { ok = false; }
+  d.close();
+  show(cur);
+  if (!ok) { d.innerHTML = '<p>Saved for this visit only. Browser storage is full or blocked.</p><button class="go" onclick="d.close()">OK</button>'; d.showModal(); }
+}
+
+let oldTitle = '';
+window.onbeforeprint = () => { const x = d.open && d.querySelector('.paper h3'); if (!x) return; document.getElementById('pa').innerHTML = d.innerHTML; oldTitle = document.title; document.title = x.textContent; };
+window.onafterprint = () => { document.getElementById('pa').innerHTML = ''; if (oldTitle) document.title = oldTitle; };
+function printDoc() { if (window.self === window.top) window.print(); else document.getElementById('pm').textContent = 'Open the deployed URL directly and press Print.'; }
+
+function words(n) {
+  const a = ' One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen'.split(' '), b = '  Twenty Thirty Forty Fifty Sixty Seventy Eighty Ninety'.split(' ');
+  const w = n => n < 20 ? a[n] : n < 100 ? b[n / 10 | 0] + (n % 10 ? ' ' + a[n % 10] : '') : n < 1000 ? a[n / 100 | 0] + ' Hundred' + (n % 100 ? ' ' + w(n % 100) : '') : n < 1e5 ? w(n / 1000 | 0) + ' Thousand' + (n % 1000 ? ' ' + w(n % 1000) : '') : n < 1e7 ? w(n / 1e5 | 0) + ' Lakh' + (n % 1e5 ? ' ' + w(n % 1e5) : '') : w(n / 1e7 | 0) + ' Crore' + (n % 1e7 ? ' ' + w(n % 1e7) : '');
+  const r = Math.floor(Math.round(n * 100) / 100), p = Math.round(n * 100) % 100;
+  return 'Indian Rupees ' + (w(r) || 'Zero') + (p ? ' and ' + w(p) + ' paise' : '') + ' Only';
+}
+
+const amt = n => Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const mark = r => r.sample ? '<p class="smp">SAMPLE RECORD: not a real document</p>' : '';
+
+function invoice(r, copy) {
+  const L = lines('invoices', r), tax = base(r) * r.igstRate / 100, f = (a, b) => `<td><small>${a}</small><br><b>${esc(b || '')}</b>&nbsp;</td>`;
+  const party = (h, n, a) => `<small>${h}</small><br><b>${esc(n)}</b><br>${esc(a)}<br>GSTIN/UIN : ${esc(r.buyerGstin)}<br>State Name : ${esc(r.buyerState)}`;
+  const hs = {};
+  L.forEach(l => { hs[l.hsn] = (hs[l.hsn] || 0) + l.qty * l.rate * (1 - r.discPct / 100); });
+  return `<section class="copy">${mark(r)}<div class="top"><img src="${LOGO}" alt="AerotechSystems" height="60"><h3>Tax Invoice</h3><i>(${copy})</i><b>e-Invoice</b></div>
+<div class="irn"><div>IRN : <b>${esc(r.irn)}</b><br>Ack No. : <b>${esc(r.ackNo)}</b><br>Ack Date : <b>${esc(r.ackDate)}</b></div><div class="qr">QR code</div></div>
+<div class="half"><div><p><b>AEROTECH SYSTEMS PVT. LTD.</b><br>FLAT NO.18, GROUND FLOOR<br>6 DEVIKA TOWER. NEHRU PLACE<br>NEW DELHI-110019<br>Phone No:011-46536777<br>GSTIN/UIN: 07AAMCA6859L1ZY<br>State Name : Delhi, Code : 07<br>CIN: U74140DL2014PTC267940<br>E-Mail : info@aerotechsystems.in</p><p>${party('Consignee (Ship to)', r.consigneeName || r.buyerName, r.consigneeAddress || r.buyerAddress)}</p><p>${party('Buyer (Bill to)', r.buyerName, r.buyerAddress)}</p></div>
+<table><tr><td><small>Invoice No.</small><br><b>${esc(r.id)}</b><br><small>e-Way Bill No.</small> <b>${esc(r.ewayBill)}</b></td>${f('Dated', r.dated)}</tr><tr>${f('Delivery Note', r.deliveryNote)}${f('Mode/Terms of Payment', r.paymentTerms)}</tr><tr>${f('Reference No. &amp; Date.', r.referenceNo)}${f('Other References', r.otherReferences)}</tr><tr>${f("Buyer's Order No.", r.buyerOrderNo)}${f('Dated', r.orderDate)}</tr><tr>${f('Dispatch Doc No.', r.dispatchDocNo || r.deliveryNote)}${f('Delivery Note Date', r.deliveryNoteDate)}</tr><tr>${f('Dispatched through', r.dispatchedThrough)}${f('Destination', r.destination)}</tr><tr><td colspan="2" style="height:70px"><small>Terms of Delivery</small><br>${esc(r.termsOfDelivery)}</td></tr></table></div>
+<table class="goods"><tr><th>Sl No.</th><th>Description of Goods</th><th>HSN/SAC</th><th>Quantity</th><th>Rate</th><th>per</th><th>Disc. %</th><th>Amount</th></tr>${L.map((l, n) => `<tr><td>${n + 1}</td><td><b>${esc(l.description).replace(/\n/g, '<br>')}</b></td><td>${esc(l.hsn)}</td><td><b>${esc(l.qty)} ${esc(l.unit)}</b></td><td>${amt(l.rate)}</td><td>${esc(l.unit)}</td><td>${r.discPct || ''}</td><td><b>${amt(l.qty * l.rate * (1 - r.discPct / 100))}</b></td></tr>`).join('')}
+<tr class="fill"><td></td><td align="right"><b><i>IGST</i></b></td><td></td><td></td><td>${esc(r.igstRate)}</td><td>%</td><td></td><td><b>${amt(tax)}</b></td></tr><tr><td></td><td align="right">Total</td><td></td><td><b>${L.reduce((s, l) => s + l.qty, 0)} ${esc(L[0].unit)}</b></td><td></td><td></td><td></td><td><b>₹ ${amt(total(r))}</b></td></tr></table>
+<div class="box"><small>Amount Chargeable (in words)</small><i style="float:right">E. &amp; O.E</i><br><b>${words(total(r))}</b></div>
+<table><tr><th>HSN/SAC</th><th>Taxable Value</th><th>IGST Rate</th><th>IGST Amount</th><th>Total Tax Amount</th></tr>${Object.entries(hs).map(([c, x]) => `<tr><td>${esc(c)}</td><td>${amt(x)}</td><td>${esc(r.igstRate)}%</td><td>${amt(x * r.igstRate / 100)}</td><td>${amt(x * r.igstRate / 100)}</td></tr>`).join('')}<tr><th>Total</th><th>${amt(base(r))}</th><th></th><th>${amt(tax)}</th><th>${amt(tax)}</th></tr></table>
+<div class="box">Tax Amount (in words) : <b>${words(tax)}</b><br>Company's PAN : <b>AAMCA6859L</b></div>
+<div class="half"><div><u>Declaration</u><br>We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.</div><div class="sign"><b>for AEROTECH SYSTEMS PVT. LTD.</b><br><br><br>Authorised Signatory</div></div><p class="c">This is a Computer Generated Invoice</p></section>`;
+}
+
+function challan(r) {
+  const L = lines('challans', r);
+  return `<section class="copy ch">${mark(r)}<div class="top"><img src="${LOGO}" alt="AerotechSystems" height="80"><div class="brandr"><b>AEROTECH<span>SYSTEMS</span></b><br>Simplifying Communication</div></div>
+<h3><u><i>DELIVERY CHALLAN</i></u></h3><h2><i>AEROTECH SYSTEMS PVT.LTD.</i></h2><p class="c"><i>Flat No- 18, Ground floor, Pragati Devika Tower, Nehru Place, New Delhi-<br>110019, Ph. No: 011-46536777 E-mail: Info@aerotechsystems.in</i></p>
+<div class="top"><b>CHALLAN NO: ${esc(r.id)}</b><b>DATE: ${esc(r.date)}</b></div><p><b><i>ISSUED TO: ${esc(r.issuedTo)}<br>ADDRESS: ${esc(r.address)}<br>State Code-${esc(r.stateCode)}<br>GSTIN- ${esc(r.gstin)}</i></b></p><div class="top"><span>Name of Carrier : ${esc(r.carrier)}</span><span>PO No: ${esc(r.poNo)}</span></div>
+<table class="goods"><tr><th>S. No.</th><th>PARTICULARS</th><th>QTY.</th><th>REMARKS</th></tr>${L.map((l, n) => `<tr${n == L.length - 1 ? ' class="fill"' : ''}><td>${n + 1}</td><td>${esc(l.particulars)}</td><td>${esc(l.qty)}</td><td>${esc(l.remarks)}</td></tr>`).join('')}</table>
+<div class="box"><i>RECEIVED THE ABOVE-MENTIONED ITEMS IN WORKING/CONDITION</i><br><br><br><div class="top"><span>Receiver’s Signature</span><span>COMPANY STAMP</span><span>Date: ${esc(r.date)}</span></div></div>
+<table><tr><td><i>Mode of Dispatch<br>By Courier/ By Hand<br>Dkt. No. – <b>${esc(String(r.docketNo).replace(/^Dkt\. No\. - /, ''))}</b></i></td><td><i>Freight: To PAY/PAID -- ${esc(r.freight)}</i></td><td><i>INSURANCE ${esc(r.insurance)}</i></td></tr></table>
+<div class="box" style="min-height:120px"><div class="top"><i>Prepared By: ${esc(r.preparedBy)}</i><i>Checked By: ${esc(r.checkedBy)}</i><i>For AEROTECH SYSTEMS (P) LTD.</i></div><p style="text-align:right;margin-top:80px"><i>Signature</i></p></div></section>`;
+}
+
+function view(i) {
+  const k = M[cur][0], r = S[k][i];
+  const body = k == 'invoices' ? invoice(r, 'ORIGINAL FOR RECIPIENT') + invoice(r, 'DUPLICATE FOR TRANSPORTER') : k == 'challans' ? challan(r) : `<section class="copy"><div class="top"><img src="${LOGO}" alt="AerotechSystems" height="80"><h3>PURCHASE ORDER</h3></div><table><tr><td>PO No: <b>${esc(r.id)}</b></td><td>Vendor: ${esc(r.vendor)}</td><td>Status: ${esc(r.status)}</td></tr><tr><td colspan="2">${esc(r.item)}</td><td>${inr(r.amount)}</td></tr></table>${r.file ? (r.file.startsWith('data:image') ? `<img src="${r.file}" alt="Customer PO" style="max-width:100%">` : `<p>Attached PDF: ${esc(r.fileName)}</p>`) : ''}</section>`;
+  d.innerHTML = `<div class="paper">${body}</div><p class="noprint"><button class="go" onclick="printDoc()">Print</button> <button class="go alt" onclick="d.close()">Close</button></p><p class="noprint" id="pm"></p>`;
+  d.showModal();
+}
+
+show(cur);
