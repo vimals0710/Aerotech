@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aerotech Systems ERP v2.2.0 Preview</title>
+  <meta name="claude:search" content="A preview of an ERP operations console with a sidebar, summary figures, invoices, challans and a service ticket queue. Click the sidebar to change screens and the ticket counters to filter.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <dialog id="d"></dialog>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <img class="logo" id="brand-logo" alt="AerotechSystems">
+        <span>ERP v2.2.0 • Pvt. Ltd.</span>
+      </div>
+      <div class="office">
+        <b>Registered Office</b>
+        <p>Ground Floor, Flat No. 18, Pragati Devika Tower, Plot No. 6, Nehru Place, New Delhi – 110019, India</p>
+        <u>GSTIN: 07AAMCA6859L1ZY</u>
+      </div>
+      <nav id="n"></nav>
+    </aside>
+    <main>
+      <header>
+        <div class="ttl">
+          <h2 id="t">Overview</h2>
+          <span id="st"></span>
+        </div>
+        <input id="q" type="search" placeholder="Search ID, client, HSN..." oninput="show(cur)">
+      </header>
+      <div id="v"></div>
+    </main>
+  </div>
+  <div id="pa"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
