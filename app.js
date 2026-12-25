@@ -248,7 +248,7 @@ const M = {
   Expenses: ['expenses', 'id category vendor amount date updatedBy']
 };
 const label = k => k.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
-const pill = r => `<span class="pill ${/closed|paid|delivered|won|present|active/i.test(r) ? 'ok' : /open|pending|inactive/i.test(r) ? 'warn' : ''}">${esc(r)}</span>`;
+const pill = r => `<span class="pill ${/closed\vert{}paid\vert{}delivered\vert{}won\vert{}present\vert{}active/i.test(r) ? 'ok' : /open\vert{}pending\vert{}inactive/i.test(r) ? 'warn' : ''}">${esc(r)}</span>`;
 const crit = t => /4h|critical/i.test(t.sla);
 const kind = t => t.status == 'Closed' ? 'Closed' : crit(t) ? 'Critical Open' : 'Standard Open';
 const age = s => Math.max(0, Math.round((Date.UTC(2026, 11, 25) - Date.parse((/^\d{4}-/.test(s) ? s : s.replace(/-/g, ' ').replace(/(\d\d)$/, '20$1')) + (/^\d{4}-/.test(s) ? '' : ' UTC'))) / 864e5)) || 0;
@@ -280,16 +280,7 @@ function analytics() {
       return `<div class="br click" onclick="drill(${DR.length - 1})"><span>${esc(n)}</span><div class="st"><i style="width:${c / m * 100}%;background:#dc2626"></i><i style="width:${(l.length - c) / m * 100}%;background:#2e3192"></i></div><b>${l.length}</b></div>`;
     }).join('')}<p class="key"><span style="color:#dc2626">■</span> 4h Critical &nbsp; <span style="color:#2e3192">■</span> 24h Standard</p></div>`;
   };
-  return `<h3 class="sec">Service analytics &middot; ${o.length} pending tickets</h3><div class="duo">${bars('Pending since (days)', [['0–3', 0, 3], ['4–7', 4, 7], ['8–15', 8, 15], ['Over 15', 16, 1e9]].map(([n, a, b]) => [n, o.filter(t => t.days >= a && t.days <= b)]))}${bars('Pending by engineer', [...new Set(o.map(t => t.engineer))].map(e => [e, o.filter(t => t.engineer == e)]))}</div><div class="card" style="margin-top:18px"><div class="row"><b>Oldest pending tickets</b><button class="go" onclick="show('Service')">Open Service</button></div><table><tr><th>Ticket</th><th>Customer</th><th>SLA</th><th>Engineer</th><th>Days pending</th></tr>${o.slice(0, 5).map(t => `<tr class="click" onclick="show('Service');edit(S.service.findIndex(x=>x.id=='${esc(t.id)}'))"><td>${esc(t.id)}</td><td>${esc(t.client)}</td><td>${esc(t.sla)}</td><td>${esc(t.engineer)}</td><td>${t.days}</td></tr>`).join('')}</table></div>`;
-}
-
-/* Maintenance: User Administration + Backup & Restore */
-function downloadBackupJson() {
-  const payload = { app: 'Aerotech Systems ERP', version: 'v2.2.0', exportedAt: new Date().toISOString(), exportedBy: actorLabel(), data: S };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `aerotech_erp_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  return `<h3 class="sec">Service analytics &middot; ${o.length} pending tickets</h3><div class="duo">${bars('Pending since (days)', [['0–3', 0, 3], ['4–7', 4, 7], ['8–15', 8, 15], ['Over 15', 16, 1e9]].map(([n, a, b]) => [n, o.filter(t => t.days >= a && t.days <= b)]))}${bars('Pending by engineer', [...new Set(o.map(t => t.engineer))].map(e => [e, o.filter(t => t.engineer == e)]))}</div><div class="card" style="margin-top:18px"><div class="row"><b>Oldest pending tickets</b><button class="go" onclick="show('Service')">Open Service</button></div><table><tr><th>Ticket</th><th>Customer</th><th>SLA</th><th>Engineer</th><th>Days pending</th></tr>${o.slice(0, 5).map(t => `<tr class="click" onclick="show('Service');edit(S.service.findIndex(x=>x.id=='${esc(t.id)}'))"><td>${esc(t.id)}</td><td>${esc(t.client)}</td><td>${esc(t.sla)}</td><td>${esc(t.engineer)}</td><td>${t.days}</td></tr>`).join('')}</table></div>`; }  /* Maintenance: User Administration + Backup & Restore */ function downloadBackupJson() { const payload = { app: 'Aerotech Systems ERP', version: 'v2.2.0', exportedAt: new Date().toISOString(), exportedBy: actorLabel(), data: S }; const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `aerotech_erp_backup_${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   S.backups.unshift({ id: 'BKP-' + Date.now().toString().slice(-6), at: new Date().toISOString(), by: actorLabel(), type: 'JSON Download' });
@@ -408,6 +399,27 @@ async function saveUser(e, idx) {
   show('Maintenance');
 }
 
+function toggleUserActive(idx) {
+  if (currentUser?.role !== 'Admin') return alert('Admin role required.');
+  const u = S.users[idx];
+  if (!u) return;
+  const nextActive = u.active === false;
+
+  if (!nextActive && currentUser.userId.toLowerCase() === u.userId.toLowerCase()) {
+    return alert('You cannot deactivate your own signed-in account.');
+  }
+  const activeAdmins = S.users.filter(x => x.role === 'Admin' && x.active !== false).length;
+  if (!nextActive && u.role === 'Admin' && activeAdmins <= 1) {
+    return alert('At least one active Admin account must remain.');
+  }
+
+  u.active = nextActive;
+  u.updatedBy = actorLabel();
+  u.updatedAt = new Date().toISOString();
+  localStorage.setItem(KEY, JSON.stringify(S));
+  show('Maintenance');
+}
+
 function maintenanceView() {
   const isAdmin = currentUser?.role === 'Admin';
   const tabs = `<div class="tabs">
@@ -428,7 +440,7 @@ function maintenanceView() {
           <td>${esc(u.role)}</td>
           <td>${esc((u.modules || ROLE_PERMS[u.role] || []).join(', '))}</td>
           <td>${pill(u.active !== false ? 'Active' : 'Inactive')}</td>
-          <td><button class="go alt" onclick="openUserModal(${i})">Edit</button></td>
+          <td><button class="go alt" onclick="openUserModal(${i})">Edit</button> <button class="go ${u.active !== false ? 'danger' : ''}" onclick="toggleUserActive(${i})">${u.active !== false ? 'Deactivate' : 'Activate'}</button></td>
         </tr>`).join('')}
       </table>
     </div>`;
@@ -451,180 +463,5 @@ function maintenanceView() {
       </div>
     </div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <b>Backup Log</b>
-    <table>
-      <tr><th>ID</th><th>Timestamp</th><th>Type</th><th>By</th></tr>
-      ${S.backups.map(b => `<tr><td>${esc(b.id)}</td><td>${esc(b.at)}</td><td>${esc(b.type)}</td><td>${esc(b.by)}</td></tr>`).join('') || '<tr><td colspan="4">No backups recorded yet.</td></tr>'}
-    </table>
-  </div>`;
-}
+  <div class="card" style="margin
 
-function table(p) {
-  const [k, c] = M[p], cols = c.split(' '), q = document.getElementById('q').value.trim().toLowerCase();
-  const groupName = GROUPS.find(g => g[1].includes(p))?.[0] || 'Overview';
-  const writable = canWriteModule(groupName);
-  const rows = S[k].map((r, i) => [r, i]).filter(([r]) => JSON.stringify(r).toLowerCase().includes(q) && (k != 'service' || (f == 'All' || kind(r) == f) && (!pick || pick.ids.includes(r.id))));
-  const G = GROUPS.find(g => g[1].includes(p));
-  return `${G[1].length > 1 ? `<div class="tabs">${G[1].map(x => `<button class="${x == p ? 'on' : ''}" onclick="show('${x}')">${x}</button>`).join('')}</div>` : ''}${!writable ? `<div class="notice-banner">Read-only access for role <b>${esc(currentUser.role)}</b>.</div>` : ''}<div class="card"><div class="row"><b>${p}</b><span>${k == 'service' ? '<button class="go alt" onclick="exportTickets()">Export to Excel</button> ' : ''}<button class="go" ${writable ? '' : 'disabled'} onclick="edit(-1)">Create New</button></span></div><table><tr>${cols.map(x => `<th>${label(x)}</th>`).join('')}<th>Actions</th></tr>${rows.map(([r, i]) => `<tr>${cols.map((x, n) => `<td>${!n ? `<button class="id" onclick="${DOC.includes(k) ? 'view' : 'edit'}(${i})">${esc(r[x])}</button>` : x == 'total' ? inr(total(r)) : /amount|salary|rate/.test(x) ? inr(r[x]) : /status|stage|attendance/.test(x) ? pill(r[x]) : esc(r[x] || '-')}</td>`).join('')}<td><button class="go alt" ${writable ? '' : 'disabled'} onclick="edit(${i})">Edit</button>${DOC.includes(k) ? ` <button class="go" onclick="view(${i})">Print</button>` : ''}</td></tr>`).join('')}</table></div>`;
-}
-
-function body() {
-  if (cur === 'Maintenance') return maintenanceView();
-  if (cur == 'Overview') {
-    const r0 = n => '₹' + Math.round(n).toLocaleString('en-IN'), I = S.invoices, sum = (a, fn) => a.reduce((s, x) => s + fn(x), 0);
-    const rev = sum(I, base), all = sum(I, total), gst = all - rev, pen = sum(I.filter(i => i.status != 'Paid'), total), ex = sum(S.expenses, e => e.amount), net = rev - ex, pc = all ? Math.round(pen / all * 100) : 0, mx = Math.max(1, rev, pen, ex);
-    return `<div class="cards">${[['Taxable Revenue', rev, `Across ${I.length} tax invoices`, '#0b63b8', 'Tax Invoices'], ['Pending Receivable', pen, 'Unpaid & overdue incl. IGST', '#d97706', 'Tax Invoices'], ['GST Collected', gst, 'Output IGST liability', '#0f766e', 'Tax Invoices'], ['Operating Expenses', ex, `${S.expenses.length} ledger entries`, '#dc2626', 'Expenses'], ['Net Margin', net, 'Revenue minus expenses', '#1e293b', 'Overview']].map(([a, v, s, c, p]) => `<button style="border-top-color:${c}" onclick="show('${p}')"><em>${a}</em><strong>${r0(v)}</strong><span>${s}</span></button>`).join('')}</div><div class="duo"><div class="panel"><b>Financial Breakdown (SVG)</b>${[['Revenue', rev, '#0b63b8,#38bdf8'], ['Receivable', pen, '#d97706,#facc15'], ['Expenses', ex, '#dc2626,#fb7185']].map(([a, v, g]) => `<div class="br click" onclick="show('${a == 'Expenses' ? 'Expenses' : 'Tax Invoices'}')"><span>${a}</span><div><i style="width:${v / mx * 100}%;background:linear-gradient(90deg,${g})"></i></div><b>${r0(v)}</b></div>`).join('')}</div><div class="panel share click" onclick="show('Tax Invoices')"><svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="59" r="50" fill="none" stroke="#e2e8f0" stroke-width="17"/><circle cx="59" cy="59" r="50" fill="none" stroke="#d97706" stroke-width="17" pathLength="100" stroke-dasharray="${pc} 100" transform="rotate(-90 59 59)"/><text x="59" y="66" text-anchor="middle" font-size="19" font-weight="700">${pc}%</text></svg><div><b>Pending Receivable Share</b><p>Share of total invoiced value currently awaiting customer settlement.</p><strong>Pending: ${r0(pen)}</strong></div></div></div>${analytics()}`;
-  }
-  if (cur != 'Service') return table(cur);
-  const n = x => S.service.filter(t => x == 'All' || kind(t) == x).length;
-  return `${pick ? `<p><b>${esc(pick.label)}</b> <button class="go alt" onclick="pick=null;show(cur)">Show all tickets</button></p>` : ''}<div class="k">${['All', 'Critical Open', 'Standard Open', 'Closed'].map(x => `<button class="${f == x ? 'on' : ''}" onclick="pick=null;f='${x}';show(cur)">${x}<b>${n(x)}</b></button>`).join('')}</div><div class="g">${[[true, '4h Critical', '#dc2626'], [false, '24h Standard', '#2563eb']].map(([c, name, col]) => { const a = S.service.filter(t => crit(t) == c), o = a.filter(t => t.status != 'Closed').length, z = a.length - o, m = Math.max(1, o, z, S.service.length - a.length); return `<div class="card"><b>${name}</b> &middot; Open: ${o} &middot; Closed: ${z}<div class="bars"><i style="height:${o / m * 100}%;background:${col}"></i><i style="height:${z / m * 100}%;background:#64748b"></i></div></div>`; }).join('')}</div>` + table(cur);
-}
-
-const SUB = { Overview: 'Receivables, expenses and service analytics', Maintenance: 'User administration, role permissions and backup' };
-const DOC = ['invoices', 'challans', 'pos'];
-const GROUPS = [
-  ['Overview', ['Overview']],
-  ['Sales', ['Sales Orders', 'Purchase Orders', 'Customers']],
-  ['Accounts', ['Tax Invoices', 'Delivery Challans', 'Expenses']],
-  ['Inventory / SKUs', ['Inventory / SKUs']],
-  ['Service', ['Service']],
-  ['Human Resource', ['Human Resource']],
-  ['Maintenance', ['Maintenance']]
-];
-
-function show(p) {
-  if (!currentUser) return syncGate();
-  const g = GROUPS.find(g => g[1].includes(p)) || GROUPS[0];
-  if (!canAccessGroup(g[0])) {
-    p = 'Overview';
-  }
-  cur = p;
-  const activeG = GROUPS.find(g => g[1].includes(p)) || GROUPS[0];
-  t.textContent = activeG[0];
-  st.textContent = SUB[p] || (activeG[1].length > 1 ? p : '');
-  v.innerHTML = body();
-  document.getElementById('n').innerHTML = GROUPS
-    .filter(([a]) => canAccessGroup(a))
-    .map(([a, l]) => `<button class="${a == activeG[0] ? 'on' : ''}" onclick="pick=null;show('${l[0]}')">${a}</button>`)
-    .join('');
-  renderAuthBar();
-}
-
-const today = '25-Dec-26';
-function nextId(k) { const m = S[k].map(r => String(r.id ?? r.code).match(/^(.*?)(\d+)$/)).filter(Boolean); if (!m.length) return ''; const [, p, n] = m[m.length - 1]; return p + String(Math.max(...m.filter(x => x[1] == p).map(x => +x[2])) + 1).padStart(n.length, '0'); }
-const NAMES = { service: { id: 'Ticket No', client: 'Customer (Customer DB)', engineer: 'Owner', date: 'Opened Date', notes: 'Summary' } };
-const CUST = ['customer', 'buyerName', 'issuedTo', 'client'];
-const META_FIELDS = ['file', 'fileName', 'items', 'sample', 'createdBy', 'createdAt', 'updatedBy', 'updatedAt'];
-function fields(k) { if (k == 'service') return 'id client sla engineer status date notes'.split(' '); return Object.keys(SEED[k][0]).filter(a => !META_FIELDS.includes(a) && !(LC[k] && (LC[k].some(c => c[0] == a) || k == 'sales' && a == 'amount'))); }
-function blank(k) { const r = {}; for (const a of fields(k)) r[a] = typeof SEED[k][0][a] == 'number' ? 0 : ''; r[k == 'skus' ? 'code' : 'id'] = k == 'pos' ? '' : nextId(k); for (const a of ['date', 'dated', 'orderDate', 'ackDate', 'deliveryNoteDate']) if (a in r) r[a] = today; const def = { qty: k == 'invoices' ? 1 : r.qty, igstRate: 18, unit: 'NO.', copyType: 'ORIGINAL FOR RECIPIENT', signatory: 'Sanjai Kumar Vishwakarma', engineer: 'Sanjai', sla: '4h Critical', preparedBy: 'Swati', checkedBy: 'Swati' }; for (const a in def) if (a in r) r[a] = def[a]; return r; }
-
-function edit(i) {
-  const activeG = GROUPS.find(g => g[1].includes(cur))?.[0] || 'Overview';
-  if (!canWriteModule(activeG)) return alert('Your role does not have write permission for this module.');
-  const k = M[cur][0], r = i < 0 ? blank(k) : S[k][i], N = NAMES[k] || {};
-  const opts = { sla: ['4h Critical', '24h Standard'], status: k == 'invoices' ? ['Pending', 'Paid'] : k == 'challans' ? ['Pending', 'Delivered'] : ['Open', 'Closed'] };
-  let grid = '', wide = '';
-  for (const a of fields(k)) {
-    const b = r[a] ?? '', l = N[a] || label(a);
-    if (/notes|description|particulars|address|buyerAddress/i.test(a)) wide += `<label>${l}<textarea name="${a}" rows="3">${esc(b)}</textarea></label>`;
-    else if (opts[a] || (CUST.includes(a) && k != 'customers')) { const o = opts[a] || S.customers.map(c => c.name); grid += `<label>${l}<select name="${a}" ${CUST.includes(a) ? 'onchange="fill(this)"' : ''}>${[...new Set([b || o[0], ...o])].map(x => `<option ${x == b ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`; }
-    else grid += `<label>${l}<input name="${a}" ${typeof SEED[k][0][a] == 'number' ? 'type="number" step="any"' : ''} ${a == 'id' || a == 'code' ? 'required' : ''} value="${esc(b)}"></label>`;
-  }
-  if (k == 'pos') grid += `<label>Attach customer PO (PDF/JPEG, max 1.5 MB)<input type="file" id="att" accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg">${r.fileName ? `<small>Attached: ${esc(r.fileName)}</small>` : ''}</label>`;
-  const what = { service: 'Service Ticket', pos: 'Purchase Order', sales: 'Sales Order', hr: 'Employee', invoices: 'Tax Invoice', challans: 'Delivery Challan', customers: 'Customer', skus: 'SKU', expenses: 'Expense' }[k];
-  const auditBox = (r.createdBy || r.updatedBy)
-    ? `<div class="audit-box">Created by: <b>${esc(r.createdBy || '-')}</b> (${esc(r.createdAt || '-')}) &bull; Last modified by: <b>${esc(r.updatedBy || '-')}</b> (${esc(r.updatedAt || '-')})</div>`
-    : `<div class="audit-box">Will be recorded under: <b>${esc(actorLabel())}</b></div>`;
-  d.innerHTML = `<div class="tk"><div class="tkh"><span><img src="${LOGO}" alt="" height="48"> <b>${i < 0 ? 'Create' : 'Edit'} ${what}</b></span><button type="button" class="go alt" onclick="d.close()">Close</button></div><form onsubmit="save(event,${i})"><div class="tkg">${grid}</div>${wide}${LC[k] ? `<h4>Line items</h4><div id="lines">${(i < 0 ? [{ invoices: { hsn: '85444992', qty: 1, unit: 'NO.' }, challans: { qty: '01 Nos.', remarks: 'For Sale' }, sales: { qty: 1 } }[k]] : lines(k, r)).map(l => row(k, l)).join('')}</div><p><button type="button" class="go alt" onclick="addLine('${k}')">+ Add line item</button></p>` : ''}${auditBox}<p id="msg" class="err" role="alert"></p><button class="go">Save ${what.replace('Service ', '')}</button></form></div>`;
-  if (i < 0) { const s = d.querySelector('select[onchange]'); if (s) fill(s); }
-  d.showModal();
-}
-
-function fill(s) { const c = S.customers.find(c => c.name == s.value), f = s.form.elements; if (!c) return; for (const [a, x] of [['buyerAddress', c.address], ['buyerGstin', c.gstin], ['buyerState', c.state], ['address', c.address], ['gstin', c.gstin], ['stateCode', (c.state || '').replace(/\D/g, '')]]) if (f[a]) f[a].value = x; }
-
-async function save(e, i) {
-  e.preventDefault();
-  const activeG = GROUPS.find(g => g[1].includes(cur))?.[0] || 'Overview';
-  if (!canWriteModule(activeG)) return alert('Your role does not have write permission for this module.');
-  const form = e.target, k = M[cur][0], key = k == 'skus' ? 'code' : 'id', r = { ...(i < 0 ? blank(k) : S[k][i]) };
-  for (const el of form.elements) if (el.name) r[el.name] = typeof SEED[k][0][el.name] == 'number' ? Number(el.value) : el.value.trim();
-  if (LC[k]) {
-    r.items = [...form.querySelectorAll('.ln')].map(w => Object.fromEntries(LC[k].map(([c, , num]) => { const x = w.querySelector(`[data-c=${c}]`).value.trim(); return [c, num ? Number(x) : x]; })));
-    const join = c => r.items.map(l => l[c]).join('; ');
-    if (k == 'invoices') r.description = join('description');
-    if (k == 'challans') { r.particulars = join('particulars'); r.qty = join('qty'); r.remarks = join('remarks'); }
-    if (k == 'sales') { r.item = join('item'); r.amount = r.items.reduce((s, l) => s + l.qty * l.rate, 0); }
-  }
-  const msgEl = document.getElementById('msg');
-  if (S[k].some((x, j) => j != i && x[key] == r[key])) { if (msgEl) msgEl.textContent = 'That number already exists.'; return; }
-  const file = form.querySelector('#att')?.files[0];
-  if (file) {
-    if (!/pdf|jpeg/.test(file.type) || file.size > 1.5e6) { if (msgEl) msgEl.textContent = 'Choose a PDF or JPEG under 1.5 MB.'; return; }
-    r.file = await new Promise(ok => { const x = new FileReader(); x.onload = () => ok(x.result); x.readAsDataURL(file); });
-    r.fileName = file.name;
-  }
-  const now = new Date().toISOString();
-  const actor = actorLabel();
-  if (i < 0) { r.createdBy = actor; r.createdAt = now; }
-  r.updatedBy = actor;
-  r.updatedAt = now;
-  if (i < 0) { S[k].push(r); f = 'All'; } else S[k][i] = r;
-  let ok = true;
-  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (x) { ok = false; }
-  d.close();
-  show(cur);
-  if (!ok) { d.innerHTML = '<p>Saved for this visit only. Browser storage is full or blocked.</p><button class="go" onclick="d.close()">OK</button>'; d.showModal(); }
-}
-
-let oldTitle = '';
-window.onbeforeprint = () => { const x = d.open && d.querySelector('.paper h3'); if (!x) return; document.getElementById('pa').innerHTML = d.innerHTML; oldTitle = document.title; document.title = x.textContent; };
-window.onafterprint = () => { document.getElementById('pa').innerHTML = ''; if (oldTitle) document.title = oldTitle; };
-function printDoc() { if (window.self === window.top) window.print(); else document.getElementById('pm').textContent = 'Open the deployed URL directly and press Print.'; }
-
-function words(n) {
-  const a = ' One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen'.split(' '), b = '  Twenty Thirty Forty Fifty Sixty Seventy Eighty Ninety'.split(' ');
-  const w = n => n < 20 ? a[n] : n < 100 ? b[n / 10 | 0] + (n % 10 ? ' ' + a[n % 10] : '') : n < 1000 ? a[n / 100 | 0] + ' Hundred' + (n % 100 ? ' ' + w(n % 100) : '') : n < 1e5 ? w(n / 1000 | 0) + ' Thousand' + (n % 1000 ? ' ' + w(n % 1000) : '') : n < 1e7 ? w(n / 1e5 | 0) + ' Lakh' + (n % 1e5 ? ' ' + w(n % 1e5) : '') : w(n / 1e7 | 0) + ' Crore' + (n % 1e7 ? ' ' + w(n % 1e7) : '');
-  const r = Math.floor(Math.round(n * 100) / 100), p = Math.round(n * 100) % 100;
-  return 'Indian Rupees ' + (w(r) || 'Zero') + (p ? ' and ' + w(p) + ' paise' : '') + ' Only';
-}
-
-const amt = n => Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const mark = r => r.sample ? '<p class="smp">SAMPLE RECORD: not a real document</p>' : '';
-
-function invoice(r, copy) {
-  const L = lines('invoices', r), tax = base(r) * r.igstRate / 100, f = (a, b) => `<td><small>${a}</small><br><b>${esc(b || '')}</b>&nbsp;</td>`;
-  const party = (h, n, a) => `<small>${h}</small><br><b>${esc(n)}</b><br>${esc(a)}<br>GSTIN/UIN : ${esc(r.buyerGstin)}<br>State Name : ${esc(r.buyerState)}`;
-  const hs = {};
-  L.forEach(l => { hs[l.hsn] = (hs[l.hsn] || 0) + l.qty * l.rate * (1 - r.discPct / 100); });
-  return `<section class="copy">${mark(r)}<div class="top"><img src="${LOGO}" alt="AerotechSystems" height="60"><h3>Tax Invoice</h3><i>(${copy})</i><b>e-Invoice</b></div>
-<div class="irn"><div>IRN : <b>${esc(r.irn)}</b><br>Ack No. : <b>${esc(r.ackNo)}</b><br>Ack Date : <b>${esc(r.ackDate)}</b></div><div class="qr">QR code</div></div>
-<div class="half"><div><p><b>AEROTECH SYSTEMS PVT. LTD.</b><br>FLAT NO.18, GROUND FLOOR<br>6 DEVIKA TOWER. NEHRU PLACE<br>NEW DELHI-110019<br>Phone No:011-46536777<br>GSTIN/UIN: 07AAMCA6859L1ZY<br>State Name : Delhi, Code : 07<br>CIN: U74140DL2014PTC267940<br>E-Mail : info@aerotechsystems.in</p><p>${party('Consignee (Ship to)', r.consigneeName || r.buyerName, r.consigneeAddress || r.buyerAddress)}</p><p>${party('Buyer (Bill to)', r.buyerName, r.buyerAddress)}</p></div>
-<table><tr><td><small>Invoice No.</small><br><b>${esc(r.id)}</b><br><small>e-Way Bill No.</small> <b>${esc(r.ewayBill)}</b></td>${f('Dated', r.dated)}</tr><tr>${f('Delivery Note', r.deliveryNote)}${f('Mode/Terms of Payment', r.paymentTerms)}</tr><tr>${f('Reference No. &amp; Date.', r.referenceNo)}${f('Other References', r.otherReferences)}</tr><tr>${f("Buyer's Order No.", r.buyerOrderNo)}${f('Dated', r.orderDate)}</tr><tr>${f('Dispatch Doc No.', r.dispatchDocNo || r.deliveryNote)}${f('Delivery Note Date', r.deliveryNoteDate)}</tr><tr>${f('Dispatched through', r.dispatchedThrough)}${f('Destination', r.destination)}</tr><tr><td colspan="2" style="height:70px"><small>Terms of Delivery</small><br>${esc(r.termsOfDelivery)}</td></tr></table></div>
-<table class="goods"><tr><th>Sl No.</th><th>Description of Goods</th><th>HSN/SAC</th><th>Quantity</th><th>Rate</th><th>per</th><th>Disc. %</th><th>Amount</th></tr>${L.map((l, n) => `<tr><td>${n + 1}</td><td><b>${esc(l.description).replace(/\n/g, '<br>')}</b></td><td>${esc(l.hsn)}</td><td><b>${esc(l.qty)} ${esc(l.unit)}</b></td><td>${amt(l.rate)}</td><td>${esc(l.unit)}</td><td>${r.discPct || ''}</td><td><b>${amt(l.qty * l.rate * (1 - r.discPct / 100))}</b></td></tr>`).join('')}
-<tr class="fill"><td></td><td align="right"><b><i>IGST</i></b></td><td></td><td></td><td>${esc(r.igstRate)}</td><td>%</td><td></td><td><b>${amt(tax)}</b></td></tr><tr><td></td><td align="right">Total</td><td></td><td><b>${L.reduce((s, l) => s + l.qty, 0)} ${esc(L[0].unit)}</b></td><td></td><td></td><td></td><td><b>₹ ${amt(total(r))}</b></td></tr></table>
-<div class="box"><small>Amount Chargeable (in words)</small><i style="float:right">E. &amp; O.E</i><br><b>${words(total(r))}</b></div>
-<table><tr><th>HSN/SAC</th><th>Taxable Value</th><th>IGST Rate</th><th>IGST Amount</th><th>Total Tax Amount</th></tr>${Object.entries(hs).map(([c, x]) => `<tr><td>${esc(c)}</td><td>${amt(x)}</td><td>${esc(r.igstRate)}%</td><td>${amt(x * r.igstRate / 100)}</td><td>${amt(x * r.igstRate / 100)}</td></tr>`).join('')}<tr><th>Total</th><th>${amt(base(r))}</th><th></th><th>${amt(tax)}</th><th>${amt(tax)}</th></tr></table>
-<div class="box">Tax Amount (in words) : <b>${words(tax)}</b><br>Company's PAN : <b>AAMCA6859L</b></div>
-<div class="half"><div><u>Declaration</u><br>We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.</div><div class="sign"><b>for AEROTECH SYSTEMS PVT. LTD.</b><br><br><br>Authorised Signatory</div></div><p class="c">This is a Computer Generated Invoice</p></section>`;
-}
-
-function challan(r) {
-  const L = lines('challans', r);
-  return `<section class="copy ch">${mark(r)}<div class="top"><img src="${LOGO}" alt="AerotechSystems" height="80"><div class="brandr"><b>AEROTECH<span>SYSTEMS</span></b><br>Simplifying Communication</div></div>
-<h3><u><i>DELIVERY CHALLAN</i></u></h3><h2><i>AEROTECH SYSTEMS PVT.LTD.</i></h2><p class="c"><i>Flat No- 18, Ground floor, Pragati Devika Tower, Nehru Place, New Delhi-<br>110019, Ph. No: 011-46536777 E-mail: Info@aerotechsystems.in</i></p>
-<div class="top"><b>CHALLAN NO: ${esc(r.id)}</b><b>DATE: ${esc(r.date)}</b></div><p><b><i>ISSUED TO: ${esc(r.issuedTo)}<br>ADDRESS: ${esc(r.address)}<br>State Code-${esc(r.stateCode)}<br>GSTIN- ${esc(r.gstin)}</i></b></p><div class="top"><span>Name of Carrier : ${esc(r.carrier)}</span><span>PO No: ${esc(r.poNo)}</span></div>
-<table class="goods"><tr><th>S. No.</th><th>PARTICULARS</th><th>QTY.</th><th>REMARKS</th></tr>${L.map((l, n) => `<tr${n == L.length - 1 ? ' class="fill"' : ''}><td>${n + 1}</td><td>${esc(l.particulars)}</td><td>${esc(l.qty)}</td><td>${esc(l.remarks)}</td></tr>`).join('')}</table>
-<div class="box"><i>RECEIVED THE ABOVE-MENTIONED ITEMS IN WORKING/CONDITION</i><br><br><br><div class="top"><span>Receiver’s Signature</span><span>COMPANY STAMP</span><span>Date: ${esc(r.date)}</span></div></div>
-<table><tr><td><i>Mode of Dispatch<br>By Courier/ By Hand<br>Dkt. No. – <b>${esc(String(r.docketNo).replace(/^Dkt\. No\. - /, ''))}</b></i></td><td><i>Freight: To PAY/PAID -- ${esc(r.freight)}</i></td><td><i>INSURANCE ${esc(r.insurance)}</i></td></tr></table>
-<div class="box" style="min-height:120px"><div class="top"><i>Prepared By: ${esc(r.preparedBy)}</i><i>Checked By: ${esc(r.checkedBy)}</i><i>For AEROTECH SYSTEMS (P) LTD.</i></div><p style="text-align:right;margin-top:80px"><i>Signature</i></p></div></section>`;
-}
-
-function view(i) {
-  const k = M[cur][0], r = S[k][i];
-  const body = k == 'invoices' ? invoice(r, 'ORIGINAL FOR RECIPIENT') + invoice(r, 'DUPLICATE FOR TRANSPORTER') : k == 'challans' ? challan(r) : `<section class="copy"><div class="top"><img src="${LOGO}" alt="AerotechSystems" height="80"><h3>PURCHASE ORDER</h3></div><table><tr><td>PO No: <b>${esc(r.id)}</b></td><td>Vendor: ${esc(r.vendor)}</td><td>Status: ${esc(r.status)}</td></tr><tr><td colspan="2">${esc(r.item)}</td><td>${inr(r.amount)}</td></tr></table>${r.file ? (r.file.startsWith('data:image') ? `<img src="${r.file}" alt="Customer PO" style="max-width:100%">` : `<p>Attached PDF: ${esc(r.fileName)}</p>`) : ''}</section>`;
-  d.innerHTML = `<div class="paper">${body}</div><p class="noprint"><button class="go" onclick="printDoc()">Print</button> <button class="go alt" onclick="d.close()">Close</button></p><p class="noprint" id="pm"></p>`;
-  d.showModal();
-}
-
-syncGate();
